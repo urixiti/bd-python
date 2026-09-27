@@ -1,0 +1,11 @@
+{
+  "courseId": "python-corso",
+  "lessons": [
+    {
+      "id": "lezione-04",
+      "title": "Lezione 04 — Python 1: esercizi in aula",
+      "file": "lezione-04.json"
+    }
+  ],
+  "version": 1
+}

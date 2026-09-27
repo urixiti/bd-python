@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "lessonId": "lezione-04",
+  "id": "lezione-04",
+  "title": "Lezione 04 — Python 1: esercizi in aula",
+  "exercises": [
+    {
+      "id": "l04-es1",
+      "title": "Esercizio 1: il primo script",
+      "instructions": "Scrivete uno script che stampa tre righe: il vostro nome, il vostro corso di laurea, quanti anni avrete nel 2030 (fate fare il conto a Python). Aggiungete un commento in cima con la data di oggi.\n\nQuando Verifica è verde, rompetelo apposta: togliete le virgolette di chiusura in una riga. Che errore compare? A quale riga?",
+      "revision": "1",
+      "starterCode": "# Scrivete qui la data di oggi\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert len(righe) == 3",
+                "failureMessage": "Lo script deve stampare esattamente tre righe.",
+                "label": "Lo script deve stampare esattamente tre righe."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert len(righe) == 3 and righe[2].strip().isdigit()",
+                "failureMessage": "La terza riga deve essere un numero intero: fate fare il conto a Python, per esempio print(2030 - 2006).",
+                "label": "La terza riga deve essere un numero intero: fate fare il conto a Python, per esempio print(2030 - 2006)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04-es2",
+      "title": "Esercizio 2: una riga in variabili",
+      "instructions": "Mettete in sei variabili (nome, cognome, dipart, ufficio, stipendio, citta) la seconda riga di Impiegato: Carlo Bianchi, Produzione, ufficio 20, stipendio 36, Torino.\nStampate tutta la riga con una sola print. Stampate il tipo di cognome e di stipendio.\nBianchi cambia ufficio e non ne ha ancora uno nuovo: aggiornate ufficio e ristampate la riga.\n\nPensaci su: stipendio = 36 e stipendio = \"36\": che differenza c'è?",
+      "revision": "1",
+      "starterCode": "# Create qui le sei variabili.\n\n# Stampate la riga, poi i due tipi.\n\n# Aggiornate ufficio e ristampate la riga.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.nome == 'Carlo'",
+                "failureMessage": "nome deve valere 'Carlo'.",
+                "label": "nome deve valere 'Carlo'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.cognome == 'Bianchi'",
+                "failureMessage": "cognome deve valere 'Bianchi'.",
+                "label": "cognome deve valere 'Bianchi'."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.dipart == 'Produzione'",
+                "failureMessage": "dipart deve valere 'Produzione'.",
+                "label": "dipart deve valere 'Produzione'."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.ufficio is None",
+                "failureMessage": "ufficio deve essere None.",
+                "label": "ufficio deve essere None."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "assert student.stipendio == 36",
+                "failureMessage": "stipendio deve valere 36.",
+                "label": "stipendio deve valere 36."
+              },
+              {
+                "id": "valori-6",
+                "kind": "assert",
+                "code": "assert student.citta == 'Torino'",
+                "failureMessage": "citta deve valere 'Torino'.",
+                "label": "citta deve valere 'Torino'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Carlo Bianchi Produzione 20 36 Torino' in righe",
+                "failureMessage": "Manca la riga stampata prima del cambio di ufficio: Carlo Bianchi Produzione 20 36 Torino",
+                "label": "Nell'output c'è la riga: Carlo Bianchi Produzione 20 36 Torino"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Carlo Bianchi Produzione None 36 Torino' in righe",
+                "failureMessage": "Manca la riga ristampata dopo il cambio di ufficio: Carlo Bianchi Produzione None 36 Torino",
+                "label": "Nell'output c'è la riga: Carlo Bianchi Produzione None 36 Torino"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04-es3",
+      "title": "Esercizio 3: i conti di Bianchi",
+      "instructions": "Bianchi guadagna 36 (migliaia di euro l'anno). Calcolate e stampate:\n- lo stipendio mensile in euro (variabile mensile);\n- un aumento del 5 % (aumento) e il nuovo stipendio annuo (nuovo);\n- quanti stipendi mensili interi stanno in 10 000 euro (usate mensile).\nIl nuovo stipendio è almeno 38? Fate rispondere a Python con un confronto, nell'ultima print.\n\nRisultati attesi: 3000.0 · 1.8 e 37.8 · 3.0 · False",
+      "revision": "1",
+      "starterCode": "stipendio = 36\n\n# Calcolate mensile, aumento e nuovo.\n\n# Stampate i risultati; per ultimo il confronto.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert abs(student.mensile - 3000.0) < 1e-6",
+                "failureMessage": "mensile deve valere 3000.0: migliaia di euro l'anno, quindi per 1000 e diviso 12.",
+                "label": "mensile deve valere 3000.0: migliaia di euro l'anno, quindi per 1000 e diviso 12."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert abs(student.aumento - 1.8) < 1e-6",
+                "failureMessage": "aumento deve valere 1.8: il 5 % di 36.",
+                "label": "aumento deve valere 1.8: il 5 % di 36."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert abs(student.nuovo - 37.8) < 1e-6",
+                "failureMessage": "nuovo deve valere 37.8: stipendio più aumento.",
+                "label": "nuovo deve valere 37.8: stipendio più aumento."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert '3.0' in student_stdout",
+                "failureMessage": "Nell'output deve comparire 3.0: quanti stipendi mensili interi stanno in 10 000 euro (divisione intera //).",
+                "label": "Nell'output deve comparire 3.0: quanti stipendi mensili interi stanno in 10 000 euro (divisione intera //)."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe and righe[-1] == 'False'",
+                "failureMessage": "L'ultima riga deve essere False: il confronto nuovo >= 38.",
+                "label": "L'ultima riga deve essere False: il confronto nuovo >= 38."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04-es4",
+      "title": "Esercizio 4: il biglietto da visita",
+      "instructions": "Partite dalle variabili di Bianchi e costruite con le f-string:\n- la riga Bianchi Carlo (Produzione) - Torino\n- l'indirizzo carlo.bianchi@azienda.it, tutto minuscolo, in una variabile email.\nStampate la riga, l'indirizzo e quanti caratteri ha l'indirizzo.\n\nRisultato atteso per l'ultimo punto: 24",
+      "revision": "1",
+      "starterCode": "nome = \"Carlo\"\ncognome = \"Bianchi\"\ndipart = \"Produzione\"\ncitta = \"Torino\"\n\n# Stampate la riga, costruite email, stampate email e la sua lunghezza.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.email == 'carlo.bianchi@azienda.it'",
+                "failureMessage": "email deve valere 'carlo.bianchi@azienda.it'.",
+                "label": "email deve valere 'carlo.bianchi@azienda.it'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Bianchi Carlo (Produzione) - Torino' in righe",
+                "failureMessage": "Manca la riga Bianchi Carlo (Produzione) - Torino (attenzione a spazi, parentesi e trattino).",
+                "label": "Nell'output c'è la riga: Bianchi Carlo (Produzione) - Torino"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'carlo.bianchi@azienda.it' in righe",
+                "failureMessage": "Stampate anche l'indirizzo email.",
+                "label": "Nell'output c'è la riga: carlo.bianchi@azienda.it"
+              },
+              {
+                "id": "output-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '24' in righe",
+                "failureMessage": "Stampate anche quanti caratteri ha l'indirizzo: len(email) vale 24.",
+                "label": "Nell'output c'è la riga: 24"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04-es5",
+      "title": "Esercizio 5: la media di due voti",
+      "instructions": "I due voti sono testo, come se arrivassero da fuori. Calcolate media e stampate la frase con una cifra decimale.\n\nRisultato atteso: Giulia, la tua media è 29.0\n\nQuando Verifica è verde, cambiate voto2 in \"trenta\": che errore compare, e a quale riga?",
+      "revision": "1",
+      "starterCode": "nome = \"Giulia\"\nvoto1 = \"28\"\nvoto2 = \"30\"\n\n# Convertite, calcolate media e stampate la frase.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.media == 29.0",
+                "failureMessage": "media deve valere 29.0.",
+                "label": "media deve valere 29.0."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Giulia, la tua media è 29.0' in righe",
+                "failureMessage": "La frase deve essere esattamente: Giulia, la tua media è 29.0 (una cifra decimale: {media:.1f}).",
+                "label": "Nell'output c'è la riga: Giulia, la tua media è 29.0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04-es6",
+      "title": "Esercizio in stile prova (Es.6): la scheda di Rossi",
+      "instructions": "Completate lo script: calcolate mensile (euro al mese, arrotondato a 2 decimali) e costruite la stringa scheda. Non modificate gli assert.\nSe i due assert passano compare «Tutto giusto!»; se no, il Traceback dice quale riga non torna.",
+      "revision": "1",
+      "starterCode": "nome = \"Paola\"\ncognome = \"Rossi\"\nstipendio = 40          # migliaia di euro l'anno\n\n# ... scrivete qui le vostre righe ...\n\nassert mensile == 3333.33\nassert scheda == \"ROSSI Paola: 3333.33 euro al mese\"\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.mensile == 3333.33",
+                "failureMessage": "mensile deve valere 3333.33.",
+                "label": "mensile deve valere 3333.33."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.scheda == 'ROSSI Paola: 3333.33 euro al mese'",
+                "failureMessage": "scheda deve valere 'ROSSI Paola: 3333.33 euro al mese'.",
+                "label": "scheda deve valere 'ROSSI Paola: 3333.33 euro al mese'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
