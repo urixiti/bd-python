@@ -1,0 +1,786 @@
+{
+  "version": 1,
+  "lessonId": "scheda-python-1",
+  "id": "scheda-python-1",
+  "title": "Python 1 — scheda di esercizi (lavoro autonomo)",
+  "exercises": [
+    {
+      "id": "a1",
+      "title": "A1 · Il primo script",
+      "instructions": "Crea tre variabili con i dati indicati. Stampa su tre righe nome, città e quanti anni Maria avrà nel 2030. Aggiungi in cima un commento con la data in cui lavori.\n\nOutput atteso:\nMaria\nPisa\n25",
+      "revision": "1",
+      "starterCode": "nome = \"Maria\"\ncitta = \"Pisa\"\nanno_nascita = 2005\n\n# Calcola eta_2030 e stampa le tre righe.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.nome == 'Maria'",
+                "failureMessage": "nome deve valere 'Maria'.",
+                "label": "nome deve valere 'Maria'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.citta == 'Pisa'",
+                "failureMessage": "citta deve valere 'Pisa'.",
+                "label": "citta deve valere 'Pisa'."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.eta_2030 == 25",
+                "failureMessage": "eta_2030 deve valere 25.",
+                "label": "eta_2030 deve valere 25."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Maria', 'Pisa', '25']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2",
+      "title": "A2 · Dall'alto in basso",
+      "instructions": "Completa il calcolo del totale. Prima di eseguire, scrivi su carta le quattro righe che prevedi. Poi confronta con l'output.\n\nOutput atteso:\nInizio\n31 studenti\n2 ospiti\nTotale 33",
+      "revision": "1",
+      "starterCode": "print(\"Inizio\")\nstudenti = 31\nospiti = 2\n# Calcola totale.\nprint(studenti, \"studenti\")\nprint(ospiti, \"ospiti\")\n# Stampa: Totale 33\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.totale == 33",
+                "failureMessage": "totale deve valere 33.",
+                "label": "totale deve valere 33."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Inizio', '31 studenti', '2 ospiti', 'Totale 33']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3",
+      "title": "A3 · Cinque errori da leggere",
+      "instructions": "L'errore è voluto. Esegui, leggi l'ultima riga del messaggio e trova il tipo di errore. Correggi il frammento, poi attiva il successivo togliendo il cancelletto. Nel playground i frammenti da 2 a 5 partono commentati, perché un errore di sintassi impedirebbe di eseguire anche le righe prima.\n\nUltima riga attesa di ciascun messaggio:\nNameError: name 'prnt' is not defined. Did you mean: 'print'?\nSyntaxError: unterminated string literal (detected at line 1)\nTypeError: can only concatenate str (not \"int\") to str\nValueError: invalid literal for int() with base 10: 'quarantacinque'\nIndentationError: unexpected indent",
+      "revision": "1",
+      "starterCode": "# Un frammento alla volta: correggi il frammento attivo, poi togli \"# \"\n# dalla riga del frammento successivo ed esegui di nuovo.\n\n# 1\nprnt(\"ciao\")\n\n# 2\n# print(\"ciao)\n\n# 3\n# print(\"Stipendio: \" + 45)\n\n# 4\n# print(int(\"quarantacinque\"))\n\n# 5 (attenzione: davanti a print resta uno spazio)\n#  print(\"rientro\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert len(righe) == 5",
+                "failureMessage": "Quando tutti e cinque i frammenti sono corretti e attivi, lo script stampa cinque righe.",
+                "label": "Quando tutti e cinque i frammenti sono corretti e attivi, lo script stampa cinque righe."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1",
+      "title": "B1 · Una riga di Impiegato in variabili",
+      "instructions": "Metti in sei variabili la riga Lorenzo Lanzi, Direzione, ufficio 7, stipendio 73, Genova. Lo stipendio è in migliaia di euro l'anno. Stampa la riga. Stampa il tipo di cognome e stipendio. Poi assegna None a ufficio e ristampa la riga.\n\nOutput atteso:\nLorenzo Lanzi Direzione 7 73 Genova\n<class 'str'>\n<class 'int'>\nLorenzo Lanzi Direzione None 73 Genova",
+      "revision": "1",
+      "starterCode": "# Crea qui le sei variabili.\n\n# Stampa la riga e i due tipi.\n\n# Poi aggiorna ufficio e ristampa la riga.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.nome == 'Lorenzo'",
+                "failureMessage": "nome deve valere 'Lorenzo'.",
+                "label": "nome deve valere 'Lorenzo'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.cognome == 'Lanzi'",
+                "failureMessage": "cognome deve valere 'Lanzi'.",
+                "label": "cognome deve valere 'Lanzi'."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.dipart == 'Direzione'",
+                "failureMessage": "dipart deve valere 'Direzione'.",
+                "label": "dipart deve valere 'Direzione'."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.ufficio is None",
+                "failureMessage": "ufficio deve essere None.",
+                "label": "ufficio deve essere None."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "assert student.stipendio == 73",
+                "failureMessage": "stipendio deve valere 73.",
+                "label": "stipendio deve valere 73."
+              },
+              {
+                "id": "valori-6",
+                "kind": "assert",
+                "code": "assert student.citta == 'Genova'",
+                "failureMessage": "citta deve valere 'Genova'.",
+                "label": "citta deve valere 'Genova'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Lorenzo Lanzi Direzione 7 73 Genova', \"<class 'str'>\", \"<class 'int'>\", 'Lorenzo Lanzi Direzione None 73 Genova']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2",
+      "title": "B2 · I cinque tipi di base",
+      "instructions": "I dati vengono dal database Università. Crea una variabile tipo_... con type() per ciascun valore. Stampa i cinque tipi nello stesso ordine.\n\nOutput atteso:\n<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'NoneType'>",
+      "revision": "1",
+      "starterCode": "matricola = 31\nmedia = 28.5\nnome = \"Giulia\niscritta = True\ntelefono = None\n\n# Correggi anche l'errore nella riga di nome.\n# Crea tipo_matricola, tipo_media, tipo_nome, tipo_iscritta, tipo_telefono.\n# Poi stampali.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.tipo_matricola is int",
+                "failureMessage": "tipo_matricola deve essere int.",
+                "label": "tipo_matricola deve essere int."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.tipo_media is float",
+                "failureMessage": "tipo_media deve essere float.",
+                "label": "tipo_media deve essere float."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.tipo_nome is str",
+                "failureMessage": "tipo_nome deve essere str.",
+                "label": "tipo_nome deve essere str."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.tipo_iscritta is bool",
+                "failureMessage": "tipo_iscritta deve essere bool.",
+                "label": "tipo_iscritta deve essere bool."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "assert student.tipo_telefono is type(None)",
+                "failureMessage": "tipo_telefono deve essere type(None).",
+                "label": "tipo_telefono deve essere type(None)."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == [\"<class 'int'>\", \"<class 'float'>\", \"<class 'str'>\", \"<class 'bool'>\", \"<class 'NoneType'>\"]",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "b3",
+      "title": "B3 · Riassegnare e confrontare",
+      "instructions": "Giulia ha voto 28. Aumentalo di 2 usando il vecchio valore della variabile. Crea promosso con il confronto voto >= 18. Stampa voto, promosso e il tipo di promosso.\n\nOutput atteso:\n30\nTrue\n<class 'bool'>",
+      "revision": "1",
+      "starterCode": "voto = 28\n# Riassegna voto.\n# Crea promosso.\n# Stampa i tre risultati.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.voto == 30",
+                "failureMessage": "voto deve valere 30.",
+                "label": "voto deve valere 30."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.promosso is True",
+                "failureMessage": "promosso deve essere True.",
+                "label": "promosso deve essere True."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert type(student.promosso) is bool",
+                "failureMessage": "type(promosso) deve essere bool.",
+                "label": "type(promosso) deve essere bool."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['30', 'True', \"<class 'bool'>\"]",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "title": "C1 · I conti di Neri",
+      "instructions": "Franco Neri guadagna 45 migliaia di euro l'anno. Calcola lo stipendio mensile in euro, l'aumento del 5%, il nuovo stipendio annuo e quanti stipendi mensili interi stanno in 10000 euro. Infine controlla se il nuovo stipendio è almeno 47.\n\nOutput atteso:\n3750.0\n2.25\n47.25\n2.0\nTrue",
+      "revision": "1",
+      "starterCode": "stipendio = 45\n# Calcola mensile, aumento, nuovo e quanti.\n# Crea almeno_47 con un confronto.\n# Stampa i cinque risultati.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.mensile == 3750.0",
+                "failureMessage": "mensile deve valere 3750.0.",
+                "label": "mensile deve valere 3750.0."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.aumento == 2.25",
+                "failureMessage": "aumento deve valere 2.25.",
+                "label": "aumento deve valere 2.25."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.nuovo == 47.25",
+                "failureMessage": "nuovo deve valere 47.25.",
+                "label": "nuovo deve valere 47.25."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.quanti == 2.0",
+                "failureMessage": "quanti deve valere 2.0.",
+                "label": "quanti deve valere 2.0."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "assert student.almeno_47 is True",
+                "failureMessage": "almeno_47 deve essere True.",
+                "label": "almeno_47 deve essere True."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['3750.0', '2.25', '47.25', '2.0', 'True']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "title": "C2 · Divisione, quoziente, resto e potenza",
+      "instructions": "Con mesi = 50, calcola e stampa: la divisione normale per 12, gli anni interi, i mesi rimasti e 2 elevato alla sesta. Usa nell'ordine /, //, % e **.\n\nOutput atteso:\n4.166666666666667\n4\n2\n64",
+      "revision": "1",
+      "starterCode": "mesi = 50\n# Crea divisione, anni, resto e potenza.\n# Stampa i quattro risultati.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.divisione == 50 / 12",
+                "failureMessage": "divisione deve valere 50 / 12.",
+                "label": "divisione deve valere 50 / 12."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.anni == 4",
+                "failureMessage": "anni deve valere 4.",
+                "label": "anni deve valere 4."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.resto == 2",
+                "failureMessage": "resto deve valere 2.",
+                "label": "resto deve valere 2."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.potenza == 64",
+                "failureMessage": "potenza deve valere 64.",
+                "label": "potenza deve valere 64."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['4.166666666666667', '4', '2', '64']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "title": "C3 · Il voto di Maria",
+      "instructions": "Nel database Università Maria ha preso 18. Calcola quanti punti mancano a 30 e il doppio del voto. Poi crea due confronti: il voto è almeno 18; il voto è uguale a 30. Stampa i quattro risultati.\n\nOutput atteso:\n12\n36\nTrue\nFalse",
+      "revision": "1",
+      "starterCode": "voto = 18\n# Calcola mancanti e doppio.\n# Crea almeno_18 e uguale_30.\n# Stampa i quattro risultati.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.mancanti == 12",
+                "failureMessage": "mancanti deve valere 12.",
+                "label": "mancanti deve valere 12."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.doppio == 36",
+                "failureMessage": "doppio deve valere 36.",
+                "label": "doppio deve valere 36."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.almeno_18 is True",
+                "failureMessage": "almeno_18 deve essere True.",
+                "label": "almeno_18 deve essere True."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.uguale_30 is False",
+                "failureMessage": "uguale_30 deve essere False.",
+                "label": "uguale_30 deve essere False."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['12', '36', 'True', 'False']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1",
+      "title": "D1 · Il biglietto da visita di Franco",
+      "instructions": "Usa la riga Marco Franco, Produzione, Roma. Costruisci con una f-string il biglietto Franco Marco (Produzione) - Roma. Costruisci email in minuscolo: marco.franco@azienda.it. Stampa biglietto, email e lunghezza di email.\n\nOutput atteso:\nFranco Marco (Produzione) - Roma\nmarco.franco@azienda.it\n23",
+      "revision": "1",
+      "starterCode": "nome = \"Marco\"\ncognome = \"Franco\"\ndipart = \"Produzione\"\ncitta = \"Roma\"\n# Crea biglietto ed email.\n# Stampa biglietto, email e len(email).\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.biglietto == 'Franco Marco (Produzione) - Roma'",
+                "failureMessage": "biglietto deve valere 'Franco Marco (Produzione) - Roma'.",
+                "label": "biglietto deve valere 'Franco Marco (Produzione) - Roma'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.email == 'marco.franco@azienda.it'",
+                "failureMessage": "email deve valere 'marco.franco@azienda.it'.",
+                "label": "email deve valere 'marco.franco@azienda.it'."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert len(student.email) == 23",
+                "failureMessage": "len(email) deve valere 23.",
+                "label": "len(email) deve valere 23."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Franco Marco (Produzione) - Roma', 'marco.franco@azienda.it', '23']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "title": "D2 · Due voti arrivati come testo",
+      "instructions": "I voti di Alberto e Giulia arrivano come stringhe. Converti entrambi in interi. Calcola la media e stampa con una cifra decimale: Media di Alberto e Giulia: 29.0.\n\nOutput atteso:\nMedia di Alberto e Giulia: 29.0",
+      "revision": "1",
+      "starterCode": "nome1 = \"Alberto\"\nnome2 = \"Giulia\"\nvoto1_testo = \"30\"\nvoto2_testo = \"28\"\n# Converti, calcola media e stampa la frase.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.voto1 == 30",
+                "failureMessage": "voto1 deve valere 30.",
+                "label": "voto1 deve valere 30."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.voto2 == 28",
+                "failureMessage": "voto2 deve valere 28.",
+                "label": "voto2 deve valere 28."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.media == 29.0",
+                "failureMessage": "media deve valere 29.0.",
+                "label": "media deve valere 29.0."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Media di Alberto e Giulia: 29.0']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "title": "D3 · Metodi di stringa già visti",
+      "instructions": "Parti dai dati di Paola Borroni. Stampa cognome in maiuscolo e in minuscolo sulla stessa riga. Togli gli spazi esterni da città. Controlla se oss è contenuto in cognome. Stampa anche la lunghezza di nome completo.\n\nOutput atteso:\nBORRONI borroni\nVenezia\nFalse\n13",
+      "revision": "1",
+      "starterCode": "nome = \"Paola\"\ncognome = \"Borroni\"\ncitta = \"  Venezia  \"\ncompleto = nome + \" \" + cognome\n# Crea citta_pulita e contiene_oss.\n# Stampa i quattro risultati richiesti.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.citta_pulita == 'Venezia'",
+                "failureMessage": "citta_pulita deve valere 'Venezia'.",
+                "label": "citta_pulita deve valere 'Venezia'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.contiene_oss is False",
+                "failureMessage": "contiene_oss deve essere False.",
+                "label": "contiene_oss deve essere False."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert len(student.completo) == 13",
+                "failureMessage": "len(completo) deve valere 13.",
+                "label": "len(completo) deve valere 13."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['BORRONI borroni', 'Venezia', 'False', '13']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "title": "Q1 · Che cosa stampa? Riassegnazione",
+      "instructions": "Non eseguire subito. Scrivi su carta le tre righe di output. Poi esegui e confronta.",
+      "revision": "1",
+      "starterCode": "stipendio = 40\nprint(stipendio)\nstipendio = stipendio + 5\nprint(stipendio)\nprint(\"stipendio\")\n"
+    },
+    {
+      "id": "q2",
+      "title": "Q2 · Che cosa stampa? Quattro operatori",
+      "instructions": "Prevedi il tipo e il valore di ogni riga prima di eseguire.",
+      "revision": "1",
+      "starterCode": "print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)\nprint(3 ** 2)\n"
+    },
+    {
+      "id": "q3",
+      "title": "Q3 · Che cosa stampa? f-string",
+      "instructions": "Le due print sembrano quasi uguali. Scrivi l'output esatto, comprese le graffe.",
+      "revision": "1",
+      "starterCode": "nome = \"Alberto\"\nprint(\"{nome}\")\nprint(f\"{nome.upper()} {10 + 5}\")\n"
+    },
+    {
+      "id": "q4",
+      "title": "Q4 · Che cosa stampa? Conversione",
+      "instructions": "Segna accanto a voto se in quel momento contiene una stringa o un intero. Poi prevedi l'output.",
+      "revision": "1",
+      "starterCode": "voto = \"28\"\nprint(voto + \"2\")\nvoto = int(voto)\nprint(voto + 2)\nprint(voto == 30)\n"
+    },
+    {
+      "id": "p1",
+      "title": "P1 · In stile prova (Es.6): la scheda di Lanzi",
+      "instructions": "Completa lo scheletro. Calcola mensile in euro, arrotondato a due decimali. Costruisci scheda. Non modificare gli assert. Alla prova 2 l'Es.6 userà funzioni e dati più complessi; qui alleni il formato di risultato e l'autocorrezione.\n\nOutput atteso:\nTutto giusto!",
+      "revision": "1",
+      "starterCode": "nome = \"Lorenzo\"\ncognome = \"Lanzi\"\nstipendio = 73  # migliaia di euro l'anno\n\n# Scrivi qui due righe.\n\nassert mensile == 6083.33\nassert scheda == \"LANZI Lorenzo: 6083.33 euro al mese\"\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.mensile == 6083.33",
+                "failureMessage": "mensile deve valere 6083.33.",
+                "label": "mensile deve valere 6083.33."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.scheda == 'LANZI Lorenzo: 6083.33 euro al mese'",
+                "failureMessage": "scheda deve valere 'LANZI Lorenzo: 6083.33 euro al mese'.",
+                "label": "scheda deve valere 'LANZI Lorenzo: 6083.33 euro al mese'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Tutto giusto!']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "title": "P2 · In stile prova (Es.6): il risultato di Giulia",
+      "instructions": "Completa lo scheletro. Converti matricola e voto. Calcola la percentuale rispetto a 30, arrotondata a due decimali. Costruisci riepilogo. Non modificare gli assert.\n\nOutput atteso:\nTutto giusto!",
+      "revision": "1",
+      "starterCode": "nome = \"Giulia\"\nmatricola_testo = \"31\"\nvoto_testo = \"28\"\n\n# Scrivi qui quattro righe.\n\nassert matricola == 31\nassert voto == 28\nassert percentuale == 93.33\nassert riepilogo == \"GIULIA (31): 93.33%\"\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.matricola == 31",
+                "failureMessage": "matricola deve valere 31.",
+                "label": "matricola deve valere 31."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.voto == 28",
+                "failureMessage": "voto deve valere 28.",
+                "label": "voto deve valere 28."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.percentuale == 93.33",
+                "failureMessage": "percentuale deve valere 93.33.",
+                "label": "percentuale deve valere 93.33."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.riepilogo == 'GIULIA (31): 93.33%'",
+                "failureMessage": "riepilogo deve valere 'GIULIA (31): 93.33%'.",
+                "label": "riepilogo deve valere 'GIULIA (31): 93.33%'."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe == ['Tutto giusto!']",
+                "failureMessage": "L'output non coincide con quello atteso: confrontalo riga per riga con «Output atteso».",
+                "label": "L'output coincide con quello atteso."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
