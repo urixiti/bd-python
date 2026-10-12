@@ -10,6 +10,11 @@
       "id": "scheda-python-1",
       "title": "Python 1 — scheda di esercizi (lavoro autonomo)",
       "file": "scheda-python-1.json"
+    },
+    {
+      "id": "lezione-05",
+      "title": "Lezione 05 — Python 2: esercizi in aula",
+      "file": "lezione-05.json"
     }
   ],
   "version": 1

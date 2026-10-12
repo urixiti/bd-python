@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "lessonId": "lezione-05",
+  "id": "lezione-05",
+  "title": "Lezione 05 — Python 2: esercizi in aula",
+  "exercises": [
+    {
+      "id": "l05-es1",
+      "title": "Esercizio 1: che cosa stampa?",
+      "instructions": "Prima su carta, riga per riga; poi verificate con Esegui. Scrivete accanto a ogni print che cosa compare, o «errore» se non parte.",
+      "revision": "1",
+      "starterCode": "a = \"36\"\nb = 2\nprint(a * b)\nprint(int(a) * b)\nprint(int(a) / b)\nprint(a == 36)\nprint(int(a) >= 36)\nn = 4\nn = n + 1\nprint(n)\n"
+    },
+    {
+      "id": "l05-es2",
+      "title": "Esercizio 2: il giudizio sul voto",
+      "instructions": "Dato un voto (intero da 0 a 30), assegnate a giudizio: \"insufficiente\" sotto 18, \"sufficiente\" da 18 a 23, \"buono\" da 24 a 27, \"ottimo\" da 28 in su. Stampate con una f-string, per esempio: Voto 28: ottimo\n\nProvate con i tre voti della tabella Esame (30, 28, 18) e con 15: Verifica controlla il voto che c'è in quel momento.\nRisultati attesi: ottimo · ottimo · sufficiente · insufficiente",
+      "revision": "1",
+      "starterCode": "voto = 28\n\n# Assegnate giudizio con if / elif / else.\n\n# Stampate: Voto 28: ottimo\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "atteso = \"insufficiente\" if student.voto < 18 else \"sufficiente\" if student.voto <= 23 else \"buono\" if student.voto <= 27 else \"ottimo\"\nassert student.giudizio == atteso",
+                "failureMessage": "giudizio non corrisponde al voto: insufficiente sotto 18, sufficiente da 18 a 23, buono da 24 a 27, ottimo da 28 in su.",
+                "label": "giudizio non corrisponde al voto: insufficiente sotto 18, sufficiente da 18 a 23, buono da 24 a 27, ottimo da 28 in su."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\natteso = \"insufficiente\" if student.voto < 18 else \"sufficiente\" if student.voto <= 23 else \"buono\" if student.voto <= 27 else \"ottimo\"\nassert righe and righe[-1] == f'Voto {student.voto}: {atteso}'",
+                "failureMessage": "L'ultima riga stampata deve avere la forma: Voto 28: ottimo",
+                "label": "L'ultima riga stampata deve avere la forma: Voto 28: ottimo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l05-es3",
+      "title": "Esercizio 3: a chi va il premio?",
+      "instructions": "Le variabili dipart, stipendio, citta contengono una riga di Impiegato.\na) stampate premio di reparto se è Produzione e stipendio sotto 45;\nb) stampate premio se è Produzione o Amministrazione e stipendio sotto 45, altrimenti nessun premio (attenzione alle parentesi);\nc) mettete True in fuori_sede se la città non è né Milano né Roma, e stampatelo.\n\nProvate con tre righe di Impiegato (Verifica controlla la riga che c'è in quel momento):\nBianchi (Produzione, 36, Torino) → premio di reparto · premio · True\nVerdi (Amministrazione, 40, Roma) → niente · premio · False\nNeri (Distribuzione, 45, Napoli) → niente · nessun premio · True",
+      "revision": "1",
+      "starterCode": "dipart = \"Produzione\"\nstipendio = 36                 # Carlo Bianchi, migliaia di euro l'anno\ncitta = \"Torino\"\n\n# a)\n\n# b)\n\n# c)\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\natteso = student.dipart == \"Produzione\" and student.stipendio < 45\nassert (\"premio di reparto\" in righe) == atteso",
+                "failureMessage": "a) «premio di reparto» deve comparire solo se il dipartimento è Produzione e lo stipendio è sotto 45.",
+                "label": "a) «premio di reparto» deve comparire solo se il dipartimento è Produzione e lo stipendio è sotto 45."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nsi = student.dipart in (\"Produzione\", \"Amministrazione\") and student.stipendio < 45\nassert (\"premio\" in righe) == si and (\"nessun premio\" in righe) == (not si)",
+                "failureMessage": "b) deve comparire «premio» oppure «nessun premio» (una riga da sola): controllate le parentesi intorno all'or.",
+                "label": "b) deve comparire «premio» oppure «nessun premio» (una riga da sola): controllate le parentesi intorno all'or."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.fuori_sede == (student.citta not in (\"Milano\", \"Roma\"))",
+                "failureMessage": "c) fuori_sede deve essere True quando la città non è né Milano né Roma.",
+                "label": "c) fuori_sede deve essere True quando la città non è né Milano né Roma."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l05-es4",
+      "title": "Esercizio 4: quanti anni servono?",
+      "instructions": "Giuseppe Verdi guadagna 40 (migliaia di euro l'anno) e riceve un aumento del 4 % l'anno. Con un while, calcolate in anni dopo quanti anni lo stipendio arriva almeno a 46, stampando lo stipendio di ogni anno.\nPoi, su carta, compilate la tabella di traccia e confrontatela con le vostre stampe.\n\nRisultato atteso: 4 anni, stipendio finale 46.79\nSe il ciclo non finisce mai, premete Interrompi.",
+      "revision": "1",
+      "starterCode": "stipendio = 40.0               # Giuseppe Verdi, migliaia di euro l'anno\nanni = 0\n\n# Scrivete qui il ciclo while.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.anni == 4",
+                "failureMessage": "anni deve valere 4: contate un anno per ogni giro del ciclo.",
+                "label": "anni deve valere 4: contate un anno per ogni giro del ciclo."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert round(student.stipendio, 2) == 46.79",
+                "failureMessage": "Alla fine stipendio deve valere 46.79 (arrotondato): ogni anno si moltiplica per 1.04.",
+                "label": "Alla fine stipendio deve valere 46.79 (arrotondato): ogni anno si moltiplica per 1.04."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert len(righe) >= 4",
+                "failureMessage": "Stampate lo stipendio di ogni anno: servono almeno quattro righe.",
+                "label": "Stampate lo stipendio di ogni anno: servono almeno quattro righe."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l05-es5",
+      "title": "Esercizio 5: il piano degli stipendi",
+      "instructions": "Carlo Bianchi guadagna 36 (migliaia di euro l'anno). Dal 2027 al 2031 riceve ogni anno un aumento del 3 %. Con un for stampate una riga per anno, per esempio 2027: 37.08\nAccumulate in totale quanto guadagna in tutto nei cinque anni e stampatelo alla fine.\n\nRisultati attesi: 2031: 41.73 e Totale in 5 anni: 196.86",
+      "revision": "1",
+      "starterCode": "stipendio = 36.0    # Carlo Bianchi, migliaia di euro l'anno\ntotale = 0\n\n# Scrivete qui il ciclo for.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert round(student.totale, 2) == 196.86",
+                "failureMessage": "totale deve valere 196.86 (arrotondato): sommate lo stipendio di ciascuno dei cinque anni, dopo l'aumento.",
+                "label": "totale deve valere 196.86 (arrotondato): sommate lo stipendio di ciascuno dei cinque anni, dopo l'aumento."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '2027: 37.08' in righe",
+                "failureMessage": "Manca la riga del primo anno: 2027: 37.08",
+                "label": "Nell'output c'è la riga: 2027: 37.08"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '2031: 41.73' in righe",
+                "failureMessage": "Manca la riga dell'ultimo anno: 2031: 41.73 (range esclude la fine: serve 2032).",
+                "label": "Nell'output c'è la riga: 2031: 41.73"
+              },
+              {
+                "id": "output-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Totale in 5 anni: 196.86' in righe",
+                "failureMessage": "Manca la riga finale: Totale in 5 anni: 196.86",
+                "label": "Nell'output c'è la riga: Totale in 5 anni: 196.86"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l05-es6",
+      "title": "Esercizio 6: break e continue",
+      "instructions": "Su carta, con la tabella di traccia (colonne: n, totale); solo dopo eseguite. Quante righe stampa? Qual è l'ultima?",
+      "revision": "1",
+      "starterCode": "totale = 0\nfor n in range(1, 10):\n    if n % 2 == 0:\n        continue\n    if n > 6:\n        break\n    totale = totale + n\n    print(n, totale)\nprint(\"Fine:\", totale)\n"
+    },
+    {
+      "id": "l05-es7",
+      "title": "Esercizio in stile prova (Es.6): fascia e anni",
+      "instructions": "Completate lo script: fascia vale \"alta\" da 70 in su, \"media\" da 45 in su, altrimenti \"base\"; poi contate in anni gli aumenti del 3 % che portano allo stipendio obiettivo. Non modificate gli assert.\nSe i tre assert passano compare «Tutto giusto!».",
+      "revision": "1",
+      "starterCode": "cognome = \"Rossi\"\nstipendio = 40.0        # migliaia di euro l'anno\nobiettivo = 50\n\n# ... scrivete qui le vostre righe ...\n\nassert fascia == \"base\"\nassert anni == 8\nassert round(stipendio, 2) == 50.67\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.fascia == 'base'",
+                "failureMessage": "fascia deve valere 'base'.",
+                "label": "fascia deve valere 'base'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.anni == 8",
+                "failureMessage": "anni deve valere 8.",
+                "label": "anni deve valere 8."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert round(student.stipendio, 2) == 50.67",
+                "failureMessage": "round(stipendio, 2) deve valere 50.67.",
+                "label": "round(stipendio, 2) deve valere 50.67."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
