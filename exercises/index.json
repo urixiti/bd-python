@@ -15,6 +15,11 @@
       "id": "lezione-05",
       "title": "Lezione 05 — Python 2: esercizi in aula",
       "file": "lezione-05.json"
+    },
+    {
+      "id": "lezione-08",
+      "title": "Lezione 08 — Python 3: esercizi in aula",
+      "file": "lezione-08.json"
     }
   ],
   "version": 1

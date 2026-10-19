@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "lessonId": "lezione-08",
+  "id": "lezione-08",
+  "title": "Lezione 08 — Python 3: esercizi in aula",
+  "exercises": [
+    {
+      "id": "l08-es1",
+      "title": "Esercizio 1: indici e fette",
+      "instructions": "La lista citta contiene le città degli impiegati. Stampate, una print per riga: la prima città, l'ultima, quante sono; poi le prime tre e le ultime due.\nQuale fetta dà ['Napoli', 'Milano', 'Genova']? Stampatela.\n\nChe cosa succede con citta[8]? E con citta[8:]? Provate citta[8] per ultimo, poi commentate quella riga prima di premere Verifica.",
+      "revision": "1",
+      "starterCode": "citta = [\"Milano\", \"Torino\", \"Roma\", \"Napoli\", \"Milano\", \"Genova\", \"Venezia\", \"Roma\"]\n\n# Scrivete qui le vostre print.\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Milano' in righe",
+                "failureMessage": "Manca la prima città: citta[0] stampa Milano.",
+                "label": "Nell'output c'è la riga: Milano"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Roma' in righe",
+                "failureMessage": "Manca l'ultima città: citta[-1] stampa Roma.",
+                "label": "Nell'output c'è la riga: Roma"
+              },
+              {
+                "id": "output-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '8' in righe",
+                "failureMessage": "Manca il numero di città: len(citta) stampa 8.",
+                "label": "Nell'output c'è la riga: 8"
+              },
+              {
+                "id": "output-4",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert \"['Milano', 'Torino', 'Roma']\" in righe",
+                "failureMessage": "Mancano le prime tre: una fetta che parte dall'inizio.",
+                "label": "Nell'output c'è la riga: ['Milano', 'Torino', 'Roma']"
+              },
+              {
+                "id": "output-5",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert \"['Venezia', 'Roma']\" in righe",
+                "failureMessage": "Mancano le ultime due: una fetta con indice negativo.",
+                "label": "Nell'output c'è la riga: ['Venezia', 'Roma']"
+              },
+              {
+                "id": "output-6",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert \"['Napoli', 'Milano', 'Genova']\" in righe",
+                "failureMessage": "Manca la fetta ['Napoli', 'Milano', 'Genova']: da quale indice a quale?",
+                "label": "Nell'output c'è la riga: ['Napoli', 'Milano', 'Genova']"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l08-es2",
+      "title": "Esercizio 2: il libretto",
+      "instructions": "Partite da voti = [30, 28, 18] e, con i metodi, aggiungete 25 in fondo, togliete il 18, inserite 27 in testa.\nPoi calcolate media e la lista decrescenti (dal voto più alto al più basso) lasciando voti come l'avete appena costruita.\n\nAnteprima: reverse=True si copia così com'è; gli argomenti per nome si studiano nella lezione 14.",
+      "revision": "1",
+      "starterCode": "voti = [30, 28, 18]\n\n# ... scrivete qui le vostre righe ...\n\nassert voti == [27, 30, 28, 25]\nassert media == 27.5\nassert decrescenti == [30, 28, 27, 25]\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.voti == [27, 30, 28, 25]",
+                "failureMessage": "voti deve valere [27, 30, 28, 25].",
+                "label": "voti deve valere [27, 30, 28, 25]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.media == 27.5",
+                "failureMessage": "media deve valere 27.5.",
+                "label": "media deve valere 27.5."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.decrescenti == [30, 28, 27, 25]",
+                "failureMessage": "decrescenti deve valere [30, 28, 27, 25].",
+                "label": "decrescenti deve valere [30, 28, 27, 25]."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l08-es3",
+      "title": "Esercizio 3: l'ufficio Amministrazione",
+      "instructions": "Avete le tre colonne cognomi, stipendi e dipartimenti della tabella Impiegato.\nCostruite ammin: i cognomi di chi lavora in Amministrazione. Contate in quanti gli impiegati con stipendio di almeno 45.\nIn più: stampate ammin come elenco numerato da 1.\nSuggerimento: zip accetta anche tre liste; in alternativa fate due cicli separati.\n\nAnteprima: start=1 si copia così com'è; gli argomenti per nome si studiano nella lezione 14.",
+      "revision": "1",
+      "starterCode": "stipendi = [45, 36, 40, 45, 80, 73, 40, 46]\ncognomi = [\"Rossi\", \"Bianchi\", \"Verdi\", \"Neri\",\n           \"Rossi\", \"Lanzi\", \"Borroni\", \"Franco\"]\ndipartimenti = [\"Amministrazione\", \"Produzione\", \"Amministrazione\",\n                \"Distribuzione\", \"Direzione\", \"Direzione\",\n                \"Amministrazione\", \"Produzione\"]\n\nammin = []\nquanti = 0\n\n# ... scrivete qui le vostre righe ...\n\nassert ammin == [\"Rossi\", \"Verdi\", \"Borroni\"]\nassert quanti == 5\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.ammin == ['Rossi', 'Verdi', 'Borroni']",
+                "failureMessage": "ammin deve valere ['Rossi', 'Verdi', 'Borroni'].",
+                "label": "ammin deve valere ['Rossi', 'Verdi', 'Borroni']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.quanti == 5",
+                "failureMessage": "quanti deve valere 5.",
+                "label": "quanti deve valere 5."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l08-es4",
+      "title": "Esercizio 4: studenti ed esami",
+      "instructions": "Il database Università come liste di tuple. Costruite:\n- fiorentini: i nomi degli studenti di Firenze;\n- voti: tutti i voti della tabella Esame; poi stampate il voto più alto.",
+      "revision": "1",
+      "starterCode": "studenti = [(10, \"Alberto\", \"Bologna\", \"Informatica\"),\n            (25, \"Carlo\", \"Firenze\", \"Matematica\"),\n            (31, \"Giulia\", \"Firenze\", \"Edile\"),\n            (5, \"Maria\", \"Pisa\", \"Informatica\")]\nesami = [(10, 1, \"2018-03-03\", 30),\n         (31, 2, \"2018-04-07\", 28),\n         (5, 1, \"2018-02-10\", 18)]\n\n# ... scrivete qui le vostre righe ...\n\nassert fiorentini == [\"Carlo\", \"Giulia\"]\nassert voti == [30, 28, 18]\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.fiorentini == ['Carlo', 'Giulia']",
+                "failureMessage": "fiorentini deve valere ['Carlo', 'Giulia'].",
+                "label": "fiorentini deve valere ['Carlo', 'Giulia']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.voti == [30, 28, 18]",
+                "failureMessage": "voti deve valere [30, 28, 18].",
+                "label": "voti deve valere [30, 28, 18]."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '30' in righe",
+                "failureMessage": "Stampate anche il voto più alto, da solo su una riga: 30",
+                "label": "Nell'output c'è la riga: 30"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l08-es5",
+      "title": "Esercizio in stile prova (Es.6.3): un dipartimento",
+      "instructions": "Con la lista di tuple impiegati (nome, cognome, dipartimento, ufficio, stipendio, città), costruite risultato: la lista di tuple (cognome, stipendio) degli impiegati del dipartimento indicato, in ordine alfabetico di cognome.\nRicordate le doppie parentesi: risultato.append((cognome, stipendio)) aggiunge UNA tupla.\nDeve funzionare anche cambiando dipartimento. Non modificate gli assert.",
+      "revision": "1",
+      "starterCode": "impiegati = [\n    (\"Mario\", \"Rossi\", \"Amministrazione\", 10, 45, \"Milano\"),\n    (\"Carlo\", \"Bianchi\", \"Produzione\", 20, 36, \"Torino\"),\n    (\"Giuseppe\", \"Verdi\", \"Amministrazione\", 20, 40, \"Roma\"),\n    (\"Franco\", \"Neri\", \"Distribuzione\", 16, 45, \"Napoli\"),\n    (\"Carlo\", \"Rossi\", \"Direzione\", 14, 80, \"Milano\"),\n    (\"Lorenzo\", \"Lanzi\", \"Direzione\", 7, 73, \"Genova\"),\n    (\"Paola\", \"Borroni\", \"Amministrazione\", 75, 40, \"Venezia\"),\n    (\"Marco\", \"Franco\", \"Produzione\", 20, 46, \"Roma\"),\n]\ndipartimento = \"Amministrazione\"\n\n# ... scrivete qui le vostre righe ...\n\nassert risultato == [(\"Borroni\", 40), (\"Rossi\", 45), (\"Verdi\", 40)]\nassert type(risultato[0]) == tuple\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.risultato == [('Borroni', 40), ('Rossi', 45), ('Verdi', 40)]",
+                "failureMessage": "risultato deve valere [('Borroni', 40), ('Rossi', 45), ('Verdi', 40)].",
+                "label": "risultato deve valere [('Borroni', 40), ('Rossi', 45), ('Verdi', 40)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert type(student.risultato[0]) == tuple",
+                "failureMessage": "type(risultato[0]) deve valere tuple.",
+                "label": "type(risultato[0]) deve valere tuple."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
