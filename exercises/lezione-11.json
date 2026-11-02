@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "lessonId": "lezione-11",
+  "id": "lezione-11",
+  "title": "Lezione 11 — Python 4: esercizi in aula",
+  "exercises": [
+    {
+      "id": "l11-es1",
+      "title": "Esercizio 1: che cosa stampa?",
+      "instructions": "Che cosa stampano le due print? Prima su carta, riga per riga (una tabella di traccia con cognome, stip, alti e totale aiuta); poi verificate con Esegui.",
+      "revision": "1",
+      "starterCode": "righe = [(\"Rossi\", 45), (\"Bianchi\", 36), (\"Verdi\", 40), (\"Neri\", 45)]\nprint(righe[1][0], len(righe))\nalti = []\ntotale = 0\nfor cognome, stip in righe:\n    if stip >= 40:\n        alti.append(cognome)\n        totale = totale + stip\nalti.sort()\nprint(alti, totale)\n"
+    },
+    {
+      "id": "l11-es2",
+      "title": "Esercizio 2: il record di Bianchi",
+      "instructions": "Scrivete imp, la seconda riga di Impiegato: Carlo, Bianchi, Produzione, ufficio 20, stipendio 36, Torino. Usate le chiavi della lezione: \"nome\", \"cognome\", \"dipart\", \"ufficio\", \"stipendio\", \"citta\".\n- scheda: la stringa Carlo Bianchi (Produzione): 36, con una f-string;\n- nel dizionario: stipendio aumentato di 4, chiave \"email\" nuova (indirizzo a piacere);\n- telefono: il telefono, o \"non indicato\" se manca; poi stampate le coppie con items().",
+      "revision": "1",
+      "starterCode": "# imp = { ... }   il dizionario di Bianchi, scritto da voi\n# ... poi le vostre righe ...\n\nassert scheda == \"Carlo Bianchi (Produzione): 36\"\nassert imp[\"stipendio\"] == 40\nassert len(imp) == 7\nassert telefono == \"non indicato\"\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.scheda == 'Carlo Bianchi (Produzione): 36'",
+                "failureMessage": "scheda deve valere 'Carlo Bianchi (Produzione): 36'.",
+                "label": "scheda deve valere 'Carlo Bianchi (Produzione): 36'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.imp['stipendio'] == 40",
+                "failureMessage": "imp['stipendio'] deve valere 40.",
+                "label": "imp['stipendio'] deve valere 40."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert len(student.imp) == 7",
+                "failureMessage": "len(imp) deve valere 7.",
+                "label": "len(imp) deve valere 7."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.telefono == 'non indicato'",
+                "failureMessage": "telefono deve valere 'non indicato'.",
+                "label": "telefono deve valere 'non indicato'."
+              },
+              {
+                "id": "valori-5",
+                "kind": "assert",
+                "code": "assert \"Torino\" in student_stdout and \"email\" in student_stdout",
+                "failureMessage": "Stampate le coppie con items(), una per riga: devono comparire anche la città e l'email.",
+                "label": "Stampate le coppie con items(), una per riga: devono comparire anche la città e l'email."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l11-es3",
+      "title": "Esercizio 3: interrogare la lista",
+      "instructions": "Con la lista impiegati, senza guardare la tabella, costruite:\n- ammin: la lista di chi lavora in Amministrazione, una stringa «nome cognome» per persona;\n- romani: i cognomi di chi abita a Roma, in ordine alfabetico;\n- migliore: la riga intera (il dizionario) di chi ha lo stipendio più alto.\nPer migliore partite dalla prima riga: migliore = impiegati[0].",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# ... scrivete qui le vostre righe ...\n\nassert ammin == [\"Mario Rossi\", \"Giuseppe Verdi\", \"Paola Borroni\"]\nassert romani == [\"Franco\", \"Verdi\"]\nassert migliore[\"cognome\"] == \"Rossi\" and migliore[\"stipendio\"] == 80\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.ammin == ['Mario Rossi', 'Giuseppe Verdi', 'Paola Borroni']",
+                "failureMessage": "ammin deve valere ['Mario Rossi', 'Giuseppe Verdi', 'Paola Borroni'].",
+                "label": "ammin deve valere ['Mario Rossi', 'Giuseppe Verdi', 'Paola Borroni']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.romani == ['Franco', 'Verdi']",
+                "failureMessage": "romani deve valere ['Franco', 'Verdi'].",
+                "label": "romani deve valere ['Franco', 'Verdi']."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.migliore['cognome'] == 'Rossi' and student.migliore['stipendio'] == 80",
+                "failureMessage": "Questa condizione deve essere vera: migliore['cognome'] == 'Rossi' and migliore['stipendio'] == 80",
+                "label": "Questa condizione deve essere vera: migliore['cognome'] == 'Rossi' and migliore['stipendio'] == 80"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l11-es4",
+      "title": "Esercizio 4: due raggruppamenti",
+      "instructions": "- per_citta: quanti impiegati abitano in ogni città;\n- massimo: lo stipendio più alto di ogni dipartimento (MAX).\nPer massimo: aggiornate se la chiave non c'è ancora (not in) oppure lo stipendio è più alto di quello salvato.",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\nper_citta = {}\nmassimo = {}\n\n# ... scrivete qui le vostre righe ...\n\nassert per_citta == {\"Milano\": 2, \"Torino\": 1, \"Roma\": 2, \"Napoli\": 1,\n                     \"Genova\": 1, \"Venezia\": 1}\nassert massimo == {\"Amministrazione\": 45, \"Produzione\": 46,\n                   \"Distribuzione\": 45, \"Direzione\": 80}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.per_citta == {'Milano': 2, 'Torino': 1, 'Roma': 2, 'Napoli': 1, 'Genova': 1, 'Venezia': 1}",
+                "failureMessage": "per_citta deve valere {'Milano': 2, 'Torino': 1, 'Roma': 2, 'Napoli': 1, 'Genova': 1, 'Venezia': 1}.",
+                "label": "per_citta deve valere {'Milano': 2, 'Torino': 1, 'Roma': 2, 'Napoli': 1, 'Genova': 1, 'Venezia': 1}."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.massimo == {'Amministrazione': 45, 'Produzione': 46, 'Distribuzione': 45, 'Direzione': 80}",
+                "failureMessage": "massimo deve valere {'Amministrazione': 45, 'Produzione': 46, 'Distribuzione': 45, 'Direzione': 80}.",
+                "label": "massimo deve valere {'Amministrazione': 45, 'Produzione': 46, 'Distribuzione': 45, 'Direzione': 80}."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l11-es5",
+      "title": "Esercizio 5: valori distinti",
+      "instructions": "- uffici: gli uffici distinti, in ordine crescente (una lista);\n- quanti_stipendi: quanti stipendi diversi ci sono.\nPensaci su: senza_impiegati, il set dei dipartimenti che non hanno impiegati (usate dipartimenti e una differenza).",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# ... scrivete qui le vostre righe ...\n\nassert uffici == [7, 10, 14, 16, 20, 75]\nassert quanti_stipendi == 6\nassert len(senza_impiegati) == 1   # uno solo: quale?\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.uffici == [7, 10, 14, 16, 20, 75]",
+                "failureMessage": "uffici deve valere [7, 10, 14, 16, 20, 75].",
+                "label": "uffici deve valere [7, 10, 14, 16, 20, 75]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.quanti_stipendi == 6",
+                "failureMessage": "quanti_stipendi deve valere 6.",
+                "label": "quanti_stipendi deve valere 6."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert len(student.senza_impiegati) == 1",
+                "failureMessage": "len(senza_impiegati) deve valere 1.",
+                "label": "len(senza_impiegati) deve valere 1."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l11-es6",
+      "title": "Esercizio in stile prova (Es.6.2): la media",
+      "instructions": "media: per ogni dipartimento lo stipendio medio, arrotondato a 2 decimali con round.\nPartite dai due dizionari somma e quanti (S29: somme e conteggi per gruppo), poi dividete gruppo per gruppo.\nAlla prova sarà dentro una funzione (lezione 14): il corpo è questo.",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\nmedia = {}\n\n# ... scrivete qui le vostre righe ...\n\nassert len(media) == 4\nassert media[\"Direzione\"] == 76.5\nassert media == {\"Amministrazione\": 41.67, \"Produzione\": 41.0,\n                 \"Distribuzione\": 45.0, \"Direzione\": 76.5}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert len(student.media) == 4",
+                "failureMessage": "len(media) deve valere 4.",
+                "label": "len(media) deve valere 4."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.media['Direzione'] == 76.5",
+                "failureMessage": "media['Direzione'] deve valere 76.5.",
+                "label": "media['Direzione'] deve valere 76.5."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.media == {'Amministrazione': 41.67, 'Produzione': 41.0, 'Distribuzione': 45.0, 'Direzione': 76.5}",
+                "failureMessage": "media deve valere {'Amministrazione': 41.67, 'Produzione': 41.0, 'Distribuzione': 45.0, 'Direzione': 76.5}.",
+                "label": "media deve valere {'Amministrazione': 41.67, 'Produzione': 41.0, 'Distribuzione': 45.0, 'Direzione': 76.5}."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
