@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "lessonId": "lezione-14",
+  "id": "lezione-14",
+  "title": "Lezione 14 — Python 5: funzioni, esercizi in aula",
+  "exercises": [
+    {
+      "id": "l14-es1",
+      "title": "Esercizio 1: funzioni sugli stipendi",
+      "instructions": "- annuo_euro(stipendio): da migliaia di euro l'anno a euro l'anno;\n- differenza(stip1, stip2): la differenza in euro fra due stipendi.\npass vuol dire «qui ancora niente»: sostituitelo con il vostro codice; se gli assert passano compare «Tutto giusto!».",
+      "revision": "1",
+      "starterCode": "def annuo_euro(stipendio):\n    pass\n\ndef differenza(stip1, stip2):\n    pass\n\nassert annuo_euro(45) == 45000\nassert differenza(80, 36) == 44000\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.annuo_euro(45) == 45000",
+                "failureMessage": "annuo_euro(45) deve valere 45000.",
+                "label": "annuo_euro(45) deve valere 45000."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.differenza(80, 36) == 44000",
+                "failureMessage": "differenza(80, 36) deve valere 44000.",
+                "label": "differenza(80, 36) deve valere 44000."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l14-es2",
+      "title": "Esercizio 2: funzioni su un dizionario",
+      "instructions": "Un impiegato è un dizionario (lezione 11). Scrivete:\n- nome_completo(imp): ritorna \"ROSSI Mario\" (cognome in maiuscolo, poi il nome);\n- guadagna_almeno(imp, soglia): ritorna True o False.\nDevono ritornare, non stampare.",
+      "revision": "1",
+      "starterCode": "rossi = {\"nome\": \"Mario\", \"cognome\": \"Rossi\",\n         \"dipart\": \"Amministrazione\", \"ufficio\": 10,\n         \"stipendio\": 45, \"citta\": \"Milano\"}\n\n# ... scrivete qui le due funzioni ...\n\nassert nome_completo(rossi) == \"ROSSI Mario\"\nassert guadagna_almeno(rossi, 45) == True\nassert guadagna_almeno(rossi, 46) == False\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.nome_completo(student.rossi) == 'ROSSI Mario'",
+                "failureMessage": "nome_completo(rossi) deve valere 'ROSSI Mario'.",
+                "label": "nome_completo(rossi) deve valere 'ROSSI Mario'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.guadagna_almeno(student.rossi, 45) == True",
+                "failureMessage": "guadagna_almeno(rossi, 45) deve valere True.",
+                "label": "guadagna_almeno(rossi, 45) deve valere True."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.guadagna_almeno(student.rossi, 46) == False",
+                "failureMessage": "guadagna_almeno(rossi, 46) deve valere False.",
+                "label": "guadagna_almeno(rossi, 46) deve valere False."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l14-es3",
+      "title": "Esercizio 3: dal lordo al netto",
+      "instructions": "Scrivete netto(lordo, aliquota=30): ritorna il lordo meno l'aliquota per cento.\nAggiungete una docstring di una riga e stampatela con print(netto.__doc__).",
+      "revision": "1",
+      "starterCode": "# ... scrivete qui la funzione netto ...\n\nassert netto(40) == 28.0\nassert netto(40, 25) == 30.0\nassert netto(aliquota=50, lordo=80) == 40.0\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.netto(40) == 28.0",
+                "failureMessage": "netto(40) deve valere 28.0.",
+                "label": "netto(40) deve valere 28.0."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.netto(40, 25) == 30.0",
+                "failureMessage": "netto(40, 25) deve valere 30.0.",
+                "label": "netto(40, 25) deve valere 30.0."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.netto(aliquota=50, lordo=80) == 40.0",
+                "failureMessage": "netto(aliquota=50, lordo=80) deve valere 40.0.",
+                "label": "netto(aliquota=50, lordo=80) deve valere 40.0."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.netto.__doc__",
+                "failureMessage": "Aggiungete una docstring: una riga fra tre virgolette subito sotto def.",
+                "label": "Aggiungete una docstring: una riga fra tre virgolette subito sotto def."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l14-es4",
+      "title": "Esercizio in stile prova (Es.6.1): due filtri",
+      "instructions": "Due funzioni, con la consegna scritta come negli appelli: leggete commento, esempio e assert prima di scrivere.\nben_pagati ritorna una LISTA ordinata, citta_di un SET.",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# Ritorna una LISTA: i cognomi di chi guadagna almeno\n# soglia, in ordine alfabetico. Se soglia manca, vale 45.\n# Esempio: ben_pagati(impiegati, 70) -> ['Lanzi', 'Rossi']\ndef ben_pagati(impiegati, soglia=45):\n    pass\n\n# Ritorna un SET: le città di chi lavora in dipart.\n# Esempio: citta_di(impiegati, \"Direzione\") -> {'Milano', 'Genova'}\ndef citta_di(impiegati, dipart):\n    pass\n\nassert ben_pagati(impiegati) == [\"Franco\", \"Lanzi\", \"Neri\", \"Rossi\", \"Rossi\"]\nassert citta_di(impiegati, \"Produzione\") == {\"Torino\", \"Roma\"}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.ben_pagati(student.impiegati) == ['Franco', 'Lanzi', 'Neri', 'Rossi', 'Rossi']",
+                "failureMessage": "ben_pagati(impiegati) deve valere ['Franco', 'Lanzi', 'Neri', 'Rossi', 'Rossi'].",
+                "label": "ben_pagati(impiegati) deve valere ['Franco', 'Lanzi', 'Neri', 'Rossi', 'Rossi']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.ben_pagati(student.impiegati, 70) == ['Lanzi', 'Rossi']",
+                "failureMessage": "ben_pagati(impiegati, 70) deve valere ['Lanzi', 'Rossi'].",
+                "label": "ben_pagati(impiegati, 70) deve valere ['Lanzi', 'Rossi']."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.citta_di(student.impiegati, 'Produzione') == {'Torino', 'Roma'}",
+                "failureMessage": "citta_di(impiegati, 'Produzione') deve valere {'Torino', 'Roma'}.",
+                "label": "citta_di(impiegati, 'Produzione') deve valere {'Torino', 'Roma'}."
+              },
+              {
+                "id": "valori-4",
+                "kind": "assert",
+                "code": "assert student.citta_di(student.impiegati, 'Direzione') == {'Milano', 'Genova'}",
+                "failureMessage": "citta_di(impiegati, 'Direzione') deve valere {'Milano', 'Genova'}.",
+                "label": "citta_di(impiegati, 'Direzione') deve valere {'Milano', 'Genova'}."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
