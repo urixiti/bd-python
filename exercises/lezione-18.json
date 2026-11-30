@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "lessonId": "lezione-18",
+  "id": "lezione-18",
+  "title": "Lezione 18 — Python 6: elaborare dati, esercizi in aula",
+  "exercises": [
+    {
+      "id": "l18-es1",
+      "title": "Esercizio 1: una lista di tuple e un set",
+      "instructions": "Leggete commento, esempio e assert; un SET si costruisce con set() e add (lezione 14).\nLa lista impiegati è già nel codice iniziale (stipendio in migliaia di euro l'anno).",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# Ritorna una LISTA di tuple (cognome, stipendio) di chi guadagna\n# ALMENO soglia, nell'ordine della tabella.\n# Esempio: stipendi_da(impiegati, 73) -> [('Rossi', 80), ('Lanzi', 73)]\ndef stipendi_da(impiegati, soglia):\n    pass\n\n# Ritorna un SET: le città di chi guadagna PIÙ di soglia.\ndef citta_dei_ricchi(impiegati, soglia):\n    pass\n\nassert stipendi_da(impiegati, 46) == [(\"Rossi\", 80), (\"Lanzi\", 73),\n                                      (\"Franco\", 46)]\nassert citta_dei_ricchi(impiegati, 45) == {\"Milano\", \"Genova\", \"Roma\"}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.stipendi_da(student.impiegati, 46) == [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)]",
+                "failureMessage": "stipendi_da(impiegati, 46) deve valere [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)].",
+                "label": "stipendi_da(impiegati, 46) deve valere [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.stipendi_da(student.impiegati, 73) == [('Rossi', 80), ('Lanzi', 73)]",
+                "failureMessage": "stipendi_da(impiegati, 73) deve valere [('Rossi', 80), ('Lanzi', 73)].",
+                "label": "stipendi_da(impiegati, 73) deve valere [('Rossi', 80), ('Lanzi', 73)]."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.citta_dei_ricchi(student.impiegati, 45) == {'Milano', 'Genova', 'Roma'}",
+                "failureMessage": "citta_dei_ricchi(impiegati, 45) deve valere {'Milano', 'Genova', 'Roma'}.",
+                "label": "citta_dei_ricchi(impiegati, 45) deve valere {'Milano', 'Genova', 'Roma'}."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es2",
+      "title": "Esercizio 2: classifica e massimo",
+      "instructions": "Due funzioni: la classifica e l'ufficio più alto (sorted e max con key).",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# Ritorna una LISTA di tuple (cognome, stipendio) degli n impiegati\n# più pagati, dallo stipendio più alto al più basso.\n# Esempio: piu_pagati(impiegati, 1) -> [('Rossi', 80)]\ndef piu_pagati(impiegati, n):\n    pass\n\n# Ritorna una STRING: il cognome di chi ha l'ufficio con il numero più alto.\ndef ufficio_piu_alto(impiegati):\n    pass\n\nassert piu_pagati(impiegati, 3) == [(\"Rossi\", 80), (\"Lanzi\", 73),\n                                    (\"Franco\", 46)]\nassert ufficio_piu_alto(impiegati) == \"Borroni\"\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.piu_pagati(student.impiegati, 3) == [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)]",
+                "failureMessage": "piu_pagati(impiegati, 3) deve valere [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)].",
+                "label": "piu_pagati(impiegati, 3) deve valere [('Rossi', 80), ('Lanzi', 73), ('Franco', 46)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.piu_pagati(student.impiegati, 1) == [('Rossi', 80)]",
+                "failureMessage": "piu_pagati(impiegati, 1) deve valere [('Rossi', 80)].",
+                "label": "piu_pagati(impiegati, 1) deve valere [('Rossi', 80)]."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.ufficio_piu_alto(student.impiegati) == 'Borroni'",
+                "failureMessage": "ufficio_piu_alto(impiegati) deve valere 'Borroni'.",
+                "label": "ufficio_piu_alto(impiegati) deve valere 'Borroni'."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es3",
+      "title": "Esercizio 3: massimo e media per città",
+      "instructions": "Sulla lista impiegati (stipendio in migliaia di euro l'anno): due raggruppamenti per città, con un dizionario.",
+      "revision": "1",
+      "starterCode": "# impiegati e dipartimenti: le tabelle Impiegato e Dipartimento (stipendio in migliaia di euro l'anno).\n# Sono già pronte: non riscrivetele.\nimpiegati = [\n    {\"nome\": \"Mario\", \"cognome\": \"Rossi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 10, \"stipendio\": 45, \"citta\": \"Milano\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Bianchi\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 36, \"citta\": \"Torino\"},\n    {\"nome\": \"Giuseppe\", \"cognome\": \"Verdi\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 20, \"stipendio\": 40, \"citta\": \"Roma\"},\n    {\"nome\": \"Franco\", \"cognome\": \"Neri\", \"dipart\": \"Distribuzione\",\n     \"ufficio\": 16, \"stipendio\": 45, \"citta\": \"Napoli\"},\n    {\"nome\": \"Carlo\", \"cognome\": \"Rossi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 14, \"stipendio\": 80, \"citta\": \"Milano\"},\n    {\"nome\": \"Lorenzo\", \"cognome\": \"Lanzi\", \"dipart\": \"Direzione\",\n     \"ufficio\": 7, \"stipendio\": 73, \"citta\": \"Genova\"},\n    {\"nome\": \"Paola\", \"cognome\": \"Borroni\", \"dipart\": \"Amministrazione\",\n     \"ufficio\": 75, \"stipendio\": 40, \"citta\": \"Venezia\"},\n    {\"nome\": \"Marco\", \"cognome\": \"Franco\", \"dipart\": \"Produzione\",\n     \"ufficio\": 20, \"stipendio\": 46, \"citta\": \"Roma\"},\n]\n\ndipartimenti = [\n    {\"nome\": \"Amministrazione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Produzione\", \"indirizzo\": \"P.Le Lavater, 3\", \"citta\": \"Torino\"},\n    {\"nome\": \"Distribuzione\", \"indirizzo\": \"Via Segre, 9\", \"citta\": \"Roma\"},\n    {\"nome\": \"Direzione\", \"indirizzo\": \"Via Tito Livio, 27\",\n     \"citta\": \"Milano\"},\n    {\"nome\": \"Ricerca\", \"indirizzo\": \"Via Morone, 6\", \"citta\": \"Milano\"},\n]\n\n# 3a. Ritorna un DIZIONARIO {citta: cognome del più pagato}.\ndef piu_pagato_per_citta(impiegati):\n    pass\n\n# 3b. Ritorna un DIZIONARIO {citta: stipendio medio}, senza arrotondare.\ndef stipendio_medio_per_citta(impiegati):\n    pass\n\nassert piu_pagato_per_citta(impiegati) == {\n    \"Milano\": \"Rossi\", \"Torino\": \"Bianchi\", \"Roma\": \"Franco\",\n    \"Napoli\": \"Neri\", \"Genova\": \"Lanzi\", \"Venezia\": \"Borroni\"}\nassert stipendio_medio_per_citta(impiegati) == {\n    \"Milano\": 62.5, \"Torino\": 36.0, \"Roma\": 43.0,\n    \"Napoli\": 45.0, \"Genova\": 73.0, \"Venezia\": 40.0}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.piu_pagato_per_citta(student.impiegati) == {'Milano': 'Rossi', 'Torino': 'Bianchi', 'Roma': 'Franco', 'Napoli': 'Neri', 'Genova': 'Lanzi', 'Venezia': 'Borroni'}",
+                "failureMessage": "piu_pagato_per_citta(impiegati) deve valere {'Milano': 'Rossi', 'Torino': 'Bianchi', 'Roma': 'Franco', 'Napoli': 'Neri', 'Genova': 'Lanzi', 'Venezia': 'Borroni'}.",
+                "label": "piu_pagato_per_citta(impiegati) deve valere {'Milano': 'Rossi', 'Torino': 'Bianchi', 'Roma': 'Franco', 'Napoli': 'Neri', 'Genova': 'Lanzi', 'Venezia': 'Borroni'}."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.stipendio_medio_per_citta(student.impiegati) == {'Milano': 62.5, 'Torino': 36.0, 'Roma': 43.0, 'Napoli': 45.0, 'Genova': 73.0, 'Venezia': 40.0}",
+                "failureMessage": "stipendio_medio_per_citta(impiegati) deve valere {'Milano': 62.5, 'Torino': 36.0, 'Roma': 43.0, 'Napoli': 45.0, 'Genova': 73.0, 'Venezia': 40.0}.",
+                "label": "stipendio_medio_per_citta(impiegati) deve valere {'Milano': 62.5, 'Torino': 36.0, 'Roma': 43.0, 'Napoli': 45.0, 'Genova': 73.0, 'Venezia': 40.0}."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es4",
+      "title": "Esercizio (Es.6.1): i cognomi",
+      "instructions": "personale: il database Azienda, già nel codice iniziale (stipendio in euro l'anno).\nFiltro → lista ordinata. Prima le quattro domande, poi il codice.",
+      "revision": "1",
+      "starterCode": "# personale: la tabella Impiegato del database Azienda (stipendio in euro l'anno; None = NULL).\n# È già pronta: non riscrivetela.\npersonale = [\n    {\"matricola\": \"AA998CC\", \"nome\": \"Carlo\", \"cognome\": \"Cancelli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 88000},\n    {\"matricola\": \"AA999BK\", \"nome\": \"Giuliano\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 10500},\n    {\"matricola\": \"AA999BB\", \"nome\": \"Francesco\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 104500},\n    {\"matricola\": \"AB999RT\", \"nome\": \"Simone\", \"cognome\": \"Fochini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 22000},\n    {\"matricola\": \"AD645GG\", \"nome\": \"Serse\", \"cognome\": \"Moschini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 66000},\n    {\"matricola\": \"AD999RT\", \"nome\": \"Alfredo\", \"cognome\": \"Alfredi\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF145GG\", \"nome\": \"Emilio\", \"cognome\": \"Sottani\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF444ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D001\", \"stipendio\": 79000},\n    {\"matricola\": \"AF445ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D003\", \"stipendio\": 89000},\n    {\"matricola\": \"AF676GR\", \"nome\": \"Giuliano\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D001\", \"stipendio\": 93500},\n    {\"matricola\": \"AF978BF\", \"nome\": \"Davide\", \"cognome\": \"Turli\",\n     \"dipartimento\": None, \"stipendio\": 16500},\n    {\"matricola\": \"AG642GZ\", \"nome\": \"Paolino\", \"cognome\": \"Galletto\",\n     \"dipartimento\": \"D001\", \"stipendio\": None},\n    {\"matricola\": \"AG978BF\", \"nome\": \"Giulio\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D003\", \"stipendio\": 44000},\n    {\"matricola\": \"AH756RF\", \"nome\": \"Carla\", \"cognome\": \"Bruni\",\n     \"dipartimento\": \"D004\", \"stipendio\": 77000},\n    {\"matricola\": \"AS764TK\", \"nome\": \"Angela\", \"cognome\": \"Gogoli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 38500},\n    {\"matricola\": \"BF132FR\", \"nome\": \"Augusto\", \"cognome\": \"Meda\",\n     \"dipartimento\": \"D002\", \"stipendio\": 41800},\n    {\"matricola\": \"BH756RF\", \"nome\": \"Luca\", \"cognome\": \"Frondi\",\n     \"dipartimento\": \"D005\", \"stipendio\": 60500},\n    {\"matricola\": \"RF132FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D004\", \"stipendio\": 99000},\n    {\"matricola\": \"RF133FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D005\", \"stipendio\": 100000},\n]\n\n# 6.1 Ritorna una LISTA con i cognomi di chi lavora nel\n# dipartimento codice, in ordine alfabetico.\n# Esempio: cognomi_del_dipartimento(personale, \"D004\") -> ['Bruni', 'Casini']\ndef cognomi_del_dipartimento(personale, codice):\n    pass\n\nassert cognomi_del_dipartimento(personale, \"D002\") == [\n    \"Alfredi\", \"Casini\", \"Casini\", \"Meda\", \"Sottani\"]\nassert cognomi_del_dipartimento(personale, \"D009\") == []\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.cognomi_del_dipartimento(student.personale, 'D002') == ['Alfredi', 'Casini', 'Casini', 'Meda', 'Sottani']",
+                "failureMessage": "cognomi_del_dipartimento(personale, 'D002') deve valere ['Alfredi', 'Casini', 'Casini', 'Meda', 'Sottani'].",
+                "label": "cognomi_del_dipartimento(personale, 'D002') deve valere ['Alfredi', 'Casini', 'Casini', 'Meda', 'Sottani']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.cognomi_del_dipartimento(student.personale, 'D009') == []",
+                "failureMessage": "cognomi_del_dipartimento(personale, 'D009') deve valere [].",
+                "label": "cognomi_del_dipartimento(personale, 'D009') deve valere []."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.cognomi_del_dipartimento(student.personale, 'D004') == ['Bruni', 'Casini']",
+                "failureMessage": "cognomi_del_dipartimento(personale, 'D004') deve valere ['Bruni', 'Casini'].",
+                "label": "cognomi_del_dipartimento(personale, 'D004') deve valere ['Bruni', 'Casini']."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es5",
+      "title": "Esercizio (Es.6.2): stipendio medio",
+      "instructions": "personale: il database Azienda (stipendio in euro l'anno).\nRaggruppamento → dizionario. Attenzione ai None: Turli non ha dipartimento, Galletto non ha stipendio.",
+      "revision": "1",
+      "starterCode": "# personale: la tabella Impiegato del database Azienda (stipendio in euro l'anno; None = NULL).\n# È già pronta: non riscrivetela.\npersonale = [\n    {\"matricola\": \"AA998CC\", \"nome\": \"Carlo\", \"cognome\": \"Cancelli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 88000},\n    {\"matricola\": \"AA999BK\", \"nome\": \"Giuliano\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 10500},\n    {\"matricola\": \"AA999BB\", \"nome\": \"Francesco\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 104500},\n    {\"matricola\": \"AB999RT\", \"nome\": \"Simone\", \"cognome\": \"Fochini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 22000},\n    {\"matricola\": \"AD645GG\", \"nome\": \"Serse\", \"cognome\": \"Moschini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 66000},\n    {\"matricola\": \"AD999RT\", \"nome\": \"Alfredo\", \"cognome\": \"Alfredi\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF145GG\", \"nome\": \"Emilio\", \"cognome\": \"Sottani\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF444ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D001\", \"stipendio\": 79000},\n    {\"matricola\": \"AF445ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D003\", \"stipendio\": 89000},\n    {\"matricola\": \"AF676GR\", \"nome\": \"Giuliano\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D001\", \"stipendio\": 93500},\n    {\"matricola\": \"AF978BF\", \"nome\": \"Davide\", \"cognome\": \"Turli\",\n     \"dipartimento\": None, \"stipendio\": 16500},\n    {\"matricola\": \"AG642GZ\", \"nome\": \"Paolino\", \"cognome\": \"Galletto\",\n     \"dipartimento\": \"D001\", \"stipendio\": None},\n    {\"matricola\": \"AG978BF\", \"nome\": \"Giulio\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D003\", \"stipendio\": 44000},\n    {\"matricola\": \"AH756RF\", \"nome\": \"Carla\", \"cognome\": \"Bruni\",\n     \"dipartimento\": \"D004\", \"stipendio\": 77000},\n    {\"matricola\": \"AS764TK\", \"nome\": \"Angela\", \"cognome\": \"Gogoli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 38500},\n    {\"matricola\": \"BF132FR\", \"nome\": \"Augusto\", \"cognome\": \"Meda\",\n     \"dipartimento\": \"D002\", \"stipendio\": 41800},\n    {\"matricola\": \"BH756RF\", \"nome\": \"Luca\", \"cognome\": \"Frondi\",\n     \"dipartimento\": \"D005\", \"stipendio\": 60500},\n    {\"matricola\": \"RF132FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D004\", \"stipendio\": 99000},\n    {\"matricola\": \"RF133FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D005\", \"stipendio\": 100000},\n]\n\n# 6.2 Ritorna un DIZIONARIO {codice dipartimento: stipendio medio}.\n# Non contate chi non ha dipartimento o non ha stipendio.\n# Esempio: stipendio_medio_per_dipartimento(personale)[\"D004\"] -> 88000.0\ndef stipendio_medio_per_dipartimento(personale):\n    pass\n\nassert stipendio_medio_per_dipartimento(personale) == {\n    \"D001\": 64500.0, \"D002\": 59960.0, \"D003\": 66500.0,\n    \"D004\": 88000.0, \"D005\": 80250.0}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.stipendio_medio_per_dipartimento(student.personale) == {'D001': 64500.0, 'D002': 59960.0, 'D003': 66500.0, 'D004': 88000.0, 'D005': 80250.0}",
+                "failureMessage": "stipendio_medio_per_dipartimento(personale) deve valere {'D001': 64500.0, 'D002': 59960.0, 'D003': 66500.0, 'D004': 88000.0, 'D005': 80250.0}.",
+                "label": "stipendio_medio_per_dipartimento(personale) deve valere {'D001': 64500.0, 'D002': 59960.0, 'D003': 66500.0, 'D004': 88000.0, 'D005': 80250.0}."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es6",
+      "title": "Esercizio (Es.6.3): i più pagati",
+      "instructions": "personale: il database Azienda (stipendio in euro l'anno).\nOrdinamento → lista di tuple. Chi non ha stipendio non conta.",
+      "revision": "1",
+      "starterCode": "# personale: la tabella Impiegato del database Azienda (stipendio in euro l'anno; None = NULL).\n# È già pronta: non riscrivetela.\npersonale = [\n    {\"matricola\": \"AA998CC\", \"nome\": \"Carlo\", \"cognome\": \"Cancelli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 88000},\n    {\"matricola\": \"AA999BK\", \"nome\": \"Giuliano\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 10500},\n    {\"matricola\": \"AA999BB\", \"nome\": \"Francesco\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D002\", \"stipendio\": 104500},\n    {\"matricola\": \"AB999RT\", \"nome\": \"Simone\", \"cognome\": \"Fochini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 22000},\n    {\"matricola\": \"AD645GG\", \"nome\": \"Serse\", \"cognome\": \"Moschini\",\n     \"dipartimento\": \"D001\", \"stipendio\": 66000},\n    {\"matricola\": \"AD999RT\", \"nome\": \"Alfredo\", \"cognome\": \"Alfredi\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF145GG\", \"nome\": \"Emilio\", \"cognome\": \"Sottani\",\n     \"dipartimento\": \"D002\", \"stipendio\": 71500},\n    {\"matricola\": \"AF444ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D001\", \"stipendio\": 79000},\n    {\"matricola\": \"AF445ED\", \"nome\": \"Gino\", \"cognome\": \"Rampollo\",\n     \"dipartimento\": \"D003\", \"stipendio\": 89000},\n    {\"matricola\": \"AF676GR\", \"nome\": \"Giuliano\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D001\", \"stipendio\": 93500},\n    {\"matricola\": \"AF978BF\", \"nome\": \"Davide\", \"cognome\": \"Turli\",\n     \"dipartimento\": None, \"stipendio\": 16500},\n    {\"matricola\": \"AG642GZ\", \"nome\": \"Paolino\", \"cognome\": \"Galletto\",\n     \"dipartimento\": \"D001\", \"stipendio\": None},\n    {\"matricola\": \"AG978BF\", \"nome\": \"Giulio\", \"cognome\": \"Magri\",\n     \"dipartimento\": \"D003\", \"stipendio\": 44000},\n    {\"matricola\": \"AH756RF\", \"nome\": \"Carla\", \"cognome\": \"Bruni\",\n     \"dipartimento\": \"D004\", \"stipendio\": 77000},\n    {\"matricola\": \"AS764TK\", \"nome\": \"Angela\", \"cognome\": \"Gogoli\",\n     \"dipartimento\": \"D001\", \"stipendio\": 38500},\n    {\"matricola\": \"BF132FR\", \"nome\": \"Augusto\", \"cognome\": \"Meda\",\n     \"dipartimento\": \"D002\", \"stipendio\": 41800},\n    {\"matricola\": \"BH756RF\", \"nome\": \"Luca\", \"cognome\": \"Frondi\",\n     \"dipartimento\": \"D005\", \"stipendio\": 60500},\n    {\"matricola\": \"RF132FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D004\", \"stipendio\": 99000},\n    {\"matricola\": \"RF133FR\", \"nome\": \"Laura\", \"cognome\": \"Casini\",\n     \"dipartimento\": \"D005\", \"stipendio\": 100000},\n]\n\n# 6.3 Ritorna una LISTA di tuple (cognome, nome, stipendio)\n# con gli n impiegati più pagati, dal più pagato in giù.\n# Esempio: piu_pagati_azienda(personale, 1)\n#   -> [('Casini', 'Francesco', 104500)]\ndef piu_pagati_azienda(personale, n):\n    pass\n\nassert piu_pagati_azienda(personale, 3) == [\n    (\"Casini\", \"Francesco\", 104500),\n    (\"Casini\", \"Laura\", 100000),\n    (\"Casini\", \"Laura\", 99000)]\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.piu_pagati_azienda(student.personale, 3) == [('Casini', 'Francesco', 104500), ('Casini', 'Laura', 100000), ('Casini', 'Laura', 99000)]",
+                "failureMessage": "piu_pagati_azienda(personale, 3) deve valere [('Casini', 'Francesco', 104500), ('Casini', 'Laura', 100000), ('Casini', 'Laura', 99000)].",
+                "label": "piu_pagati_azienda(personale, 3) deve valere [('Casini', 'Francesco', 104500), ('Casini', 'Laura', 100000), ('Casini', 'Laura', 99000)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.piu_pagati_azienda(student.personale, 1) == [('Casini', 'Francesco', 104500)]",
+                "failureMessage": "piu_pagati_azienda(personale, 1) deve valere [('Casini', 'Francesco', 104500)].",
+                "label": "piu_pagati_azienda(personale, 1) deve valere [('Casini', 'Francesco', 104500)]."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l18-es7",
+      "title": "Dagli appelli: l'agenzia di viaggi",
+      "instructions": "Un appello del 2025-26: tre funzioni sulla lista viaggi (già nel codice iniziale).\nPer ciascuna: che tipo ritorna, e quale slide di oggi serve?",
+      "revision": "1",
+      "starterCode": "# viaggi: la lista dell'appello (agenzia di viaggi). È già pronta: non riscrivetela.\nviaggi = [\n    {\"nome\": \"Tour Parigi\", \"destinazione\": \"Parigi\", \"durata_giorni\": 5, \"prezzo\": 890.0},\n    {\"nome\": \"Week Roma\", \"destinazione\": \"Roma\", \"durata_giorni\": 3, \"prezzo\": 450.0},\n    {\"nome\": \"Tour Londra\", \"destinazione\": \"Londra\", \"durata_giorni\": 4, \"prezzo\": 720.0},\n    {\"nome\": \"Parigi Express\", \"destinazione\": \"Parigi\", \"durata_giorni\": 2, \"prezzo\": 380.0},\n    {\"nome\": \"Roma Classica\", \"destinazione\": \"Roma\", \"durata_giorni\": 7, \"prezzo\": 1050.0},\n]\n\n# 6.1 Ritorna una STRINGA: il nome del viaggio più lungo.\ndef viaggio_piu_lungo(viaggi):\n    pass\n\n# 6.2 Ritorna un DIZIONARIO {destinazione: prezzo medio}.\ndef prezzo_medio_per_destinazione(viaggi):\n    pass\n\n# 6.3 Ritorna una LISTA: i nomi dei viaggi che durano fra minimo e\n# massimo giorni (estremi compresi), in ordine alfabetico.\ndef filtra_per_durata(viaggi, minimo, massimo):\n    pass\n\nassert viaggio_piu_lungo(viaggi) == \"Roma Classica\"\nassert prezzo_medio_per_destinazione(viaggi) == {\n    \"Parigi\": 635.0, \"Roma\": 750.0, \"Londra\": 720.0}\nassert filtra_per_durata(viaggi, 3, 5) == [\n    \"Tour Londra\", \"Tour Parigi\", \"Week Roma\"]\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.viaggio_piu_lungo(student.viaggi) == 'Roma Classica'",
+                "failureMessage": "viaggio_piu_lungo(viaggi) deve valere 'Roma Classica'.",
+                "label": "viaggio_piu_lungo(viaggi) deve valere 'Roma Classica'."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.prezzo_medio_per_destinazione(student.viaggi) == {'Parigi': 635.0, 'Roma': 750.0, 'Londra': 720.0}",
+                "failureMessage": "prezzo_medio_per_destinazione(viaggi) deve valere {'Parigi': 635.0, 'Roma': 750.0, 'Londra': 720.0}.",
+                "label": "prezzo_medio_per_destinazione(viaggi) deve valere {'Parigi': 635.0, 'Roma': 750.0, 'Londra': 720.0}."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.filtra_per_durata(student.viaggi, 3, 5) == ['Tour Londra', 'Tour Parigi', 'Week Roma']",
+                "failureMessage": "filtra_per_durata(viaggi, 3, 5) deve valere ['Tour Londra', 'Tour Parigi', 'Week Roma'].",
+                "label": "filtra_per_durata(viaggi, 3, 5) deve valere ['Tour Londra', 'Tour Parigi', 'Week Roma']."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
