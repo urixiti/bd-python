@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "lessonId": "lezione-20",
+  "id": "lezione-20",
+  "title": "Lezione 20 — Python 8: Python e SQLite 1, esercizi in aula",
+  "exercises": [
+    {
+      "id": "l20-es1",
+      "title": "Esercizio 1: lo stesso SQL di sempre",
+      "instructions": "Database Università (universita.db, già caricato): Studente(Matricola, Nome, Città, Laurea), Corso(CodiceCorso, Titolo, Docente), Esame(Matricola, CodiceCorso, Data, Voto).\nCon sql(...) scrivete le query che danno:\na) matricola e nome degli studenti di Firenze, in ordine di nome;\nb) nome dello studente, titolo del corso e voto di ogni esame, dal voto più alto.\nRisultato atteso: a) 2 righe; b) 3 righe, la prima di Alberto.",
+      "revision": "1",
+      "starterCode": "# universita.db è già caricato. sql(...) esegue la query e stampa una riga per volta.\nimport sqlite3\n\nconn = sqlite3.connect(\"universita.db\", isolation_level=None)\n\ndef sql(query):\n    cur = conn.cursor()\n    cur.execute(query)\n    for riga in cur.fetchall():\n        print(riga)\n\n# a) matricola e nome degli studenti di Firenze, in ordine di nome\n# sql(\"\"\"SELECT ...\"\"\")\n\n# b) nome dello studente, titolo del corso e voto di ogni esame, dal voto più alto\n",
+      "database": {
+        "url": "db/universita.db",
+        "filename": "universita.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[:2] == [\"(25, 'Carlo')\", \"(31, 'Giulia')\"]",
+                "failureMessage": "a) Le prime righe stampate: matricola e nome degli studenti di Firenze, in ordine di nome (2 righe).",
+                "label": "a) Le prime righe stampate: matricola e nome degli studenti di Firenze, in ordine di nome (2 righe)."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[2:] == [\"('Alberto', 'Analisi I', 30)\", \"('Giulia', 'Calcolo I', 28)\", \"('Maria', 'Analisi I', 18)\"]",
+                "failureMessage": "b) Dopo la a): nome dello studente, titolo del corso e voto di ogni esame, dal voto più alto (3 righe, la prima di Alberto).",
+                "label": "b) Dopo la a): nome dello studente, titolo del corso e voto di ogni esame, dal voto più alto (3 righe, la prima di Alberto)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l20-es2",
+      "title": "Esercizio 2: provate le differenze",
+      "instructions": "Eseguite le tre query e annotate che cosa risponde SQLite.\nQuale delle tre dà un risultato sbagliato senza avvisare?\nLa prima ha i doppi apici dentro la query: fuori si usano gli apici singoli di Python (lezione 04).\nPer provarle una alla volta mettete un # davanti alle altre.",
+      "revision": "1",
+      "starterCode": "# universita.db è già caricato. sql(...) esegue la query e stampa una riga per volta.\nimport sqlite3\n\nconn = sqlite3.connect(\"universita.db\", isolation_level=None)\n\ndef sql(query):\n    cur = conn.cursor()\n    cur.execute(query)\n    for riga in cur.fetchall():\n        print(riga)\n\nsql('SELECT Nome FROM Studente WHERE Città = \"Firenze\"')\n\nsql(\"SELECT Città, Nome, COUNT(*) FROM Studente GROUP BY Città\")\n\nsql(\"\"\"SELECT Nome FROM Studente\n       WHERE Matricola >= ALL (SELECT Matricola FROM Studente)\"\"\")\n",
+      "database": {
+        "url": "db/universita.db",
+        "filename": "universita.db"
+      }
+    },
+    {
+      "id": "l20-es3",
+      "title": "Esercizio 3: le chiavi esterne",
+      "instructions": "Lo studente 99 non esiste. Perché il primo INSERT passa e l'ultimo no?\nEseguite in quest'ordine e annotate la risposta di ogni riga (per vederle una alla volta, mettete un # davanti alle successive).\nOgni comando modifica subito il file: «Ripristina database» riporta universita.db com'era all'inizio.",
+      "revision": "1",
+      "starterCode": "# universita.db è già caricato. sql(...) esegue la query e stampa una riga per volta.\nimport sqlite3\n\nconn = sqlite3.connect(\"universita.db\", isolation_level=None)\n\ndef sql(query):\n    cur = conn.cursor()\n    cur.execute(query)\n    for riga in cur.fetchall():\n        print(riga)\n\nsql(\"INSERT INTO Esame VALUES (99, 1, '2018-05-05', 27)\")\nsql(\"SELECT * FROM Esame WHERE Matricola = 99\")\nsql(\"DELETE FROM Esame WHERE Matricola = 99\")\nsql(\"PRAGMA foreign_keys = ON\")\nsql(\"INSERT INTO Esame VALUES (99, 1, '2018-05-05', 27)\")\n",
+      "database": {
+        "url": "db/universita.db",
+        "filename": "universita.db"
+      }
+    },
+    {
+      "id": "l20-es4",
+      "title": "Esercizio 4: le prime query da Python",
+      "instructions": "Con universita.db (già caricato) e i quattro passi, uno script che stampi:\na) una riga per ogni corso, nella forma Analisi I (Pierozzi), in ordine di titolo;\nb) il numero degli studenti: un numero, non una tupla.\nRisultato atteso:\nAnalisi I (Pierozzi)\nCalcolo I (Mascetti)\n4",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\n# ... i quattro passi: connect, cursor, execute, fetchall / fetchone ...\n",
+      "database": {
+        "url": "db/universita.db",
+        "filename": "universita.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[:2] == ['Analisi I (Pierozzi)', 'Calcolo I (Mascetti)']",
+                "failureMessage": "a) Una riga per corso, in ordine di titolo: Analisi I (Pierozzi), poi Calcolo I (Mascetti).",
+                "label": "a) Una riga per corso, in ordine di titolo: Analisi I (Pierozzi), poi Calcolo I (Mascetti)."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[2:] == ['4']",
+                "failureMessage": "b) Dopo i corsi, il numero degli studenti: 4 (un numero, non la tupla (4,)).",
+                "label": "b) Dopo i corsi, il numero degli studenti: 4 (un numero, non la tupla (4,))."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l20-es5",
+      "title": "Esercizio 5: query con parametri",
+      "instructions": "Con universita.db (già caricato): i valori in variabili in cima allo script, nella query sempre ?\na) docente = \"Mascetti\" → i titoli dei corsi di quel docente;\nb) voto_min = 28 → matricola e voto degli esami con almeno quel voto, dal voto più alto.\nRisultato atteso: a) [('Calcolo I',)]; b) [(10, 30), (31, 28)]\nPoi cambiate i valori senza toccare le query (Verifica controlla i valori di partenza).",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\"universita.db\")\ncur = conn.cursor()\n\ndocente = \"Mascetti\"\nvoto_min = 28\n\n# a) i titoli dei corsi di docente: print(cur.fetchall())\n\n# b) matricola e voto degli esami con almeno voto_min, dal voto più alto\n",
+      "database": {
+        "url": "db/universita.db",
+        "filename": "universita.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert \"[('Calcolo I',)]\" in righe",
+                "failureMessage": "a) Stampate i titoli dei corsi di Mascetti: [('Calcolo I',)]",
+                "label": "Nell'output c'è la riga: [('Calcolo I',)]"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert '[(10, 30), (31, 28)]' in righe",
+                "failureMessage": "b) Stampate matricola e voto degli esami con almeno 28, dal voto più alto: [(10, 30), (31, 28)]",
+                "label": "Nell'output c'è la riga: [(10, 30), (31, 28)]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l20-es6",
+      "title": "Esercizio 6 (Es.6.4): i partecipanti",
+      "instructions": "Database Azienda (azienda.db, già caricato): Impiegato(Matricola, …, Cognome, …), Progetto(Codice, Nome, …), PP(Impiegato, Progetto).\nPP.Impiegato → Impiegato.Matricola, PP.Progetto → Progetto.Codice.\nIn cima allo script import sqlite3, come nei quattro passi.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\ndef partecipanti_db(conn, nome_progetto):\n    \"\"\"\n    Ritorna una LISTA con i cognomi degli impiegati che\n    partecipano al progetto con quel nome, in ordine alfabetico.\n\n    Esempio: partecipanti_db(conn, 'Reti satellitari')\n             -> ['Bruni', 'Casini']\n    \"\"\"\n    pass\n\nconn = sqlite3.connect(\"azienda.db\")\nassert partecipanti_db(conn, \"Ultimo miglio\") == [\n    \"Casini\", \"Magri\", \"Rampollo\", \"Turli\"]\nassert partecipanti_db(conn, \"Reti quantistiche\") == []\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/azienda.db",
+        "filename": "azienda.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.partecipanti_db(conn, 'Ultimo miglio') == ['Casini', 'Magri', 'Rampollo', 'Turli']",
+                "failureMessage": "partecipanti_db(conn, 'Ultimo miglio') deve valere ['Casini', 'Magri', 'Rampollo', 'Turli'].",
+                "label": "partecipanti_db(conn, 'Ultimo miglio') deve valere ['Casini', 'Magri', 'Rampollo', 'Turli']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.partecipanti_db(conn, 'Reti quantistiche') == []",
+                "failureMessage": "partecipanti_db(conn, 'Reti quantistiche') deve valere [].",
+                "label": "partecipanti_db(conn, 'Reti quantistiche') deve valere []."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.partecipanti_db(conn, 'Reti satellitari') == ['Bruni', 'Casini']",
+                "failureMessage": "partecipanti_db(conn, 'Reti satellitari') deve valere ['Bruni', 'Casini'].",
+                "label": "partecipanti_db(conn, 'Reti satellitari') deve valere ['Bruni', 'Casini']."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l20-es7",
+      "title": "Esercizio 7 (Es.6.4): gli stipendi alti",
+      "instructions": "Database Azienda (azienda.db, già caricato).\nIl parametro è un numero, il risultato una lista di tuple.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\ndef ben_pagati_db(conn, soglia):\n    \"\"\"\n    Ritorna una LISTA di tuple (cognome, stipendio) degli\n    impiegati con stipendio maggiore della soglia, dallo\n    stipendio più alto al più basso.\n\n    Esempio: ben_pagati_db(conn, 100000) -> [('Casini', 104500)]\n    \"\"\"\n    pass\n\nconn = sqlite3.connect(\"azienda.db\")\nassert ben_pagati_db(conn, 90000) == [(\"Casini\", 104500),\n    (\"Casini\", 100000), (\"Casini\", 99000), (\"Magri\", 93500)]\nassert ben_pagati_db(conn, 200000) == []\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/azienda.db",
+        "filename": "azienda.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.ben_pagati_db(conn, 90000) == [('Casini', 104500), ('Casini', 100000), ('Casini', 99000), ('Magri', 93500)]",
+                "failureMessage": "ben_pagati_db(conn, 90000) deve valere [('Casini', 104500), ('Casini', 100000), ('Casini', 99000), ('Magri', 93500)].",
+                "label": "ben_pagati_db(conn, 90000) deve valere [('Casini', 104500), ('Casini', 100000), ('Casini', 99000), ('Magri', 93500)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.ben_pagati_db(conn, 200000) == []",
+                "failureMessage": "ben_pagati_db(conn, 200000) deve valere [].",
+                "label": "ben_pagati_db(conn, 200000) deve valere []."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.ben_pagati_db(conn, 100000) == [('Casini', 104500)]",
+                "failureMessage": "ben_pagati_db(conn, 100000) deve valere [('Casini', 104500)].",
+                "label": "ben_pagati_db(conn, 100000) deve valere [('Casini', 104500)]."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

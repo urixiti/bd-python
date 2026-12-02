@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "lessonId": "lezione-19",
+  "id": "lezione-19",
+  "title": "Lezione 19 — Python 7: moduli ed eccezioni, esercizi in aula",
+  "exercises": [
+    {
+      "id": "l19-es1",
+      "title": "Esercizio 1: math e datetime",
+      "instructions": "Sostituite ogni ... con l'espressione giusta; i risultati attesi sono 5.0, 5 e 249.",
+      "revision": "1",
+      "starterCode": "import math\nfrom datetime import date\n\n# 1. ipotenusa di un triangolo con i cateti lunghi 3 e 4\nprint(...)\n# 2. 19 impiegati in gruppi da 4: quanti gruppi servono?\nprint(...)\n# 3. quanti giorni separano le scadenze di P003 e di P002?\np003 = date(2018, 11, 13)\np002 = date.fromisoformat(\"2019-07-20\")\nprint(...)\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[0:1] == ['5.0']",
+                "failureMessage": "1. La prima print stampa l'ipotenusa: 5.0.",
+                "label": "1. La prima print stampa l'ipotenusa: 5.0."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[1:2] == ['5']",
+                "failureMessage": "2. La seconda print stampa quanti gruppi servono: 5.",
+                "label": "2. La seconda print stampa quanti gruppi servono: 5."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert righe[2:3] == ['249']",
+                "failureMessage": "3. La terza print stampa i giorni tra le due scadenze: 249.",
+                "label": "3. La terza print stampa i giorni tra le due scadenze: 249."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es2",
+      "title": "Esercizio 4: uno studente che non c'è",
+      "instructions": "voti[nome] con un nome che non c'è dà KeyError (lezione 11).\nCompletate la funzione con try / except.",
+      "revision": "1",
+      "starterCode": "def voto_studente(voti, nome):\n    \"\"\"Ritorna il voto di nome. Se nome non c'è: stampa\n    «Studente non trovato» e ritorna None.\"\"\"\n    pass\n\nvoti = {\"Rossi\": 28, \"Neri\": 30}\nassert voto_studente(voti, \"Neri\") == 30\nassert voto_studente(voti, \"Bruni\") is None\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.voto_studente(student.voti, 'Neri') == 30",
+                "failureMessage": "voto_studente(voti, 'Neri') deve valere 30.",
+                "label": "voto_studente(voti, 'Neri') deve valere 30."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.voto_studente(student.voti, 'Bruni') is None",
+                "failureMessage": "voto_studente(voti, 'Bruni') deve essere None.",
+                "label": "voto_studente(voti, 'Bruni') deve essere None."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Studente non trovato' in righe",
+                "failureMessage": "Se il nome non c'è, la funzione stampa «Studente non trovato».",
+                "label": "Nell'output c'è la riga: Studente non trovato"
+              },
+              {
+                "id": "output-2",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es3",
+      "title": "Esercizio 5: convertire senza fermarsi",
+      "instructions": "Serve quando un numero arriva come testo sbagliato, es. \"millenovecento84\".",
+      "revision": "1",
+      "starterCode": "def converti(testo):\n    \"\"\"Ritorna testo convertito in int. Se non è un numero\n    (anche se è vuoto) ritorna None, senza fermare il programma.\"\"\"\n    pass\n\nassert converti(\"88000\") == 88000\nassert converti(\"\") is None\nassert converti(\"millenovecento84\") is None\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.converti('88000') == 88000",
+                "failureMessage": "converti('88000') deve valere 88000.",
+                "label": "converti('88000') deve valere 88000."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.converti('') is None",
+                "failureMessage": "converti('') deve essere None.",
+                "label": "converti('') deve essere None."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.converti('millenovecento84') is None",
+                "failureMessage": "converti('millenovecento84') deve essere None.",
+                "label": "converti('millenovecento84') deve essere None."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es4",
+      "title": "Esercizio (Es.6.1): filtro con le date",
+      "instructions": "Scrivete la funzione al posto di pass; i giorni mancanti si contano come nell'Esercizio 1.",
+      "revision": "1",
+      "starterCode": "from datetime import date\n\nprogetti = [{\"codice\": \"P002\", \"scadenza\": date(2019, 7, 20)},\n            {\"codice\": \"P004\", \"scadenza\": date(2019, 5, 31)},\n            {\"codice\": \"P001\", \"scadenza\": date(2019, 4, 5)},\n            {\"codice\": \"P003\", \"scadenza\": date(2018, 11, 13)}]\n\n# Ritorna una LISTA: i codici dei progetti che scadono entro\n# giorni da oggi, in ordine alfabetico. Quelli già scaduti no.\ndef in_scadenza(progetti, oggi, giorni):\n    pass\n\noggi = date(2019, 3, 1)\nassert in_scadenza(progetti, oggi, 100) == [\"P001\", \"P004\"]\nassert in_scadenza(progetti, oggi, 10) == []\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.in_scadenza(student.progetti, student.oggi, 100) == ['P001', 'P004']",
+                "failureMessage": "in_scadenza(progetti, oggi, 100) deve valere ['P001', 'P004'].",
+                "label": "in_scadenza(progetti, oggi, 100) deve valere ['P001', 'P004']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.in_scadenza(student.progetti, student.oggi, 10) == []",
+                "failureMessage": "in_scadenza(progetti, oggi, 10) deve valere [].",
+                "label": "in_scadenza(progetti, oggi, 10) deve valere []."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es5",
+      "title": "Esercizio (Es.6.2): eccezioni in un ciclo",
+      "instructions": "Lo stipendio mensile di ognuno, per difetto; chi non ha lo stipendio si salta con un avviso.",
+      "revision": "1",
+      "starterCode": "import math\n\npersonale = [{\"matricola\": \"AA998CC\", \"stipendio\": 88000},\n             {\"matricola\": \"AG642GZ\", \"stipendio\": None},\n             {\"matricola\": \"AF676GR\", \"stipendio\": 93500},\n             {\"matricola\": \"RF133FR\"}]\n\n# Ritorna un DIZIONARIO {matricola: stipendio / 12, per difetto}.\n# Stipendio None o mancante: stampa un avviso e salta la riga.\ndef mensili(personale):\n    pass\n\nassert mensili(personale) == {\"AA998CC\": 7333, \"AF676GR\": 7791}\nassert mensili([]) == {}\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.mensili(student.personale) == {'AA998CC': 7333, 'AF676GR': 7791}",
+                "failureMessage": "mensili(personale) deve valere {'AA998CC': 7333, 'AF676GR': 7791}.",
+                "label": "mensili(personale) deve valere {'AA998CC': 7333, 'AF676GR': 7791}."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.mensili([]) == {}",
+                "failureMessage": "mensili([]) deve valere {}.",
+                "label": "mensili([]) deve valere {}."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert len([r for r in righe if r != \"Tutto giusto!\"]) >= 2",
+                "failureMessage": "Per ogni riga saltata, mensili stampa un avviso: con personale le righe saltate sono due (AG642GZ e RF133FR).",
+                "label": "Per ogni riga saltata, mensili stampa un avviso: con personale le righe saltate sono due (AG642GZ e RF133FR)."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es6",
+      "title": "Esercizio (Es.6.3): date dal testo",
+      "instructions": "Le date scritte male si saltano stampando il messaggio dell'errore; le altre si ordinano.",
+      "revision": "1",
+      "starterCode": "from datetime import date\n\nscadenze = [(\"P001\", \"2019-04-05\"), (\"P002\", \"20/07/2019\"),\n            (\"P003\", \"2018-11-13\"), (\"P004\", \"2019-02-30\")]\n\n# Ritorna una LISTA di tuple (codice, data), in ordine di data.\n# Testo non valido: stampa il codice e il messaggio, e salta.\ndef date_valide(scadenze):\n    pass\n\nassert date_valide(scadenze) == [(\"P003\", date(2018, 11, 13)),\n                                 (\"P001\", date(2019, 4, 5))]\nassert date_valide([]) == []\nprint(\"Tutto giusto!\")\n",
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.date_valide(student.scadenze) == [('P003', student.date(2018, 11, 13)), ('P001', student.date(2019, 4, 5))]",
+                "failureMessage": "date_valide(scadenze) deve valere [('P003', date(2018, 11, 13)), ('P001', date(2019, 4, 5))].",
+                "label": "date_valide(scadenze) deve valere [('P003', date(2018, 11, 13)), ('P001', date(2019, 4, 5))]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.date_valide([]) == []",
+                "failureMessage": "date_valide([]) deve valere [].",
+                "label": "date_valide([]) deve valere []."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert any(r.startswith(\"P002\") for r in righe) and any(r.startswith(\"P004\") for r in righe)",
+                "failureMessage": "Per ogni testo non valido, date_valide stampa il codice e il messaggio dell'errore: qui P002 e P004.",
+                "label": "Per ogni testo non valido, date_valide stampa il codice e il messaggio dell'errore: qui P002 e P004."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l19-es7",
+      "title": "Esercizio (teoria): che cosa stampa?",
+      "instructions": "Senza eseguirlo: scrivete su un foglio, nell'ordine, tutto quello che viene stampato. Poi verificate con Esegui.",
+      "revision": "1",
+      "starterCode": "def prova(testo):\n    try:\n        n = int(testo)\n        print(\"A\")\n    except ValueError:\n        print(\"B\")\n    else:\n        print(\"C\")\n    finally:\n        print(\"D\")\n\nprova(\"30\")\nprova(\"trenta\")\n"
+    }
+  ]
+}

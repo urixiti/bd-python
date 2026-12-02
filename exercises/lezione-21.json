@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "lessonId": "lezione-21",
+  "id": "lezione-21",
+  "title": "Lezione 21 — Python 9: Python e SQLite 2, esercizi in aula",
+  "exercises": [
+    {
+      "id": "l21-es1",
+      "title": "Esercizio 1: la tabella Movimento",
+      "instructions": "banca.db è già caricato, con la tabella Conto e i quattro conti (Rossi, Verdi, Bianchi, Neri).\nCreate in banca.db la tabella Movimento(Id, Conto, Data, Importo), tutte le colonne obbligatorie, con Movimento.Conto → Conto.Numero.\nInserite i quattro movimenti con executemany, poi verificate.\n\nEsegui lavora sempre sullo stesso file: se rieseguite il programma dopo il CREATE TABLE trovate «table … already exists», come nella lezione. «Ripristina database» riporta il file com'era all'inizio; Verifica parte ogni volta dal file iniziale.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\"banca.db\")\ncur = conn.cursor()\n\nmovimenti = [(1, 12202, \"2026-11-27\", 500),\n             (2, 30115, \"2026-11-27\", 1200),\n             (3, 42177, \"2026-11-30\", 80),\n             (4, 51800, \"2026-12-01\", 300)]\n\n# ... il vostro codice ...\n\ncur.execute(\"SELECT COUNT(*), SUM(Importo) FROM Movimento\")\nassert cur.fetchone() == (4, 2080)\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/L21_banca_conti.db",
+        "filename": "banca.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "import sqlite3\nc = sqlite3.connect(\"banca.db\")\nassert [r[1] for r in c.execute(\"PRAGMA table_info(Movimento)\")] == [\"Id\", \"Conto\", \"Data\", \"Importo\"]",
+                "failureMessage": "In banca.db c'è la tabella Movimento con le colonne Id, Conto, Data, Importo, in quest'ordine.",
+                "label": "In banca.db c'è la tabella Movimento con le colonne Id, Conto, Data, Importo, in quest'ordine."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "import sqlite3\nc = sqlite3.connect(\"banca.db\")\ncolonne = list(c.execute(\"PRAGMA table_info(Movimento)\"))\nassert colonne and all(r[3] == 1 or r[5] > 0 for r in colonne)",
+                "failureMessage": "Tutte le colonne di Movimento sono obbligatorie: NOT NULL (o chiave primaria).",
+                "label": "Tutte le colonne di Movimento sono obbligatorie: NOT NULL (o chiave primaria)."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "import sqlite3\nc = sqlite3.connect(\"banca.db\")\nassert [(r[2], r[3]) for r in c.execute(\"PRAGMA foreign_key_list(Movimento)\")] == [(\"Conto\", \"Conto\")]",
+                "failureMessage": "Movimento.Conto è una chiave esterna verso Conto.Numero: REFERENCES Conto(Numero).",
+                "label": "Movimento.Conto è una chiave esterna verso Conto.Numero: REFERENCES Conto(Numero)."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l21-es2",
+      "title": "Esercizio 2: chiudere un conto",
+      "instructions": "banca.db è già caricato: Conto con i quattro conti e Movimento con i loro quattro movimenti.\nCompletate la funzione; il conto di prova 60001 non ha movimenti.\n\nEsegui lavora sempre sullo stesso file: le modifiche confermate con commit restano anche per l'esecuzione successiva. «Ripristina database» riporta il file com'era all'inizio; Verifica parte ogni volta dal file iniziale.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\"banca.db\")\ncur = conn.cursor()\n\ndef chiudi_conto(conn, numero):\n    \"\"\"Cancella i movimenti del conto e poi il conto.\n    Ritorna True se il conto esisteva, False altrimenti.\"\"\"\n    pass\n\ncur.execute(\"INSERT INTO Conto VALUES (?, ?, ?)\", (60001, \"Gialli\", 0))\nconn.commit()                         # un conto da chiudere\nassert chiudi_conto(conn, 60001) == True\nassert chiudi_conto(conn, 60001) == False\ncur.execute(\"SELECT COUNT(*) FROM Conto\")\nassert cur.fetchone()[0] == 4\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/L21_banca.db",
+        "filename": "banca.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.chiudi_conto(student.conn, 12202) == True\nc = student.conn.cursor()\nassert c.execute(\"SELECT COUNT(*) FROM Movimento WHERE Conto = 12202\").fetchone()[0] == 0\nassert c.execute(\"SELECT COUNT(*) FROM Conto WHERE Numero = 12202\").fetchone()[0] == 0",
+                "failureMessage": "chiudi_conto(conn, 12202): Rossi ha un movimento; si cancellano il movimento e poi il conto, e la funzione ritorna True.",
+                "label": "chiudi_conto(conn, 12202): Rossi ha un movimento; si cancellano il movimento e poi il conto, e la funzione ritorna True."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.chiudi_conto(student.conn, 99999) == False",
+                "failureMessage": "chiudi_conto(conn, 99999): il conto non esiste, la funzione ritorna False.",
+                "label": "chiudi_conto(conn, 99999): il conto non esiste, la funzione ritorna False."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l21-es3",
+      "title": "Esercizio 3: spostare un impiegato",
+      "instructions": "Database Azienda (azienda.db, già caricato), PP(Impiegato, Progetto): chi lavora a quale progetto; chiave di PP la coppia (Impiegato, Progetto).\nSpostare = DELETE di una riga + INSERT di un'altra, tutto o niente.\nDati di partenza in PP: AH756RF (Carla Bruni) in P004; RF133FR (Laura Casini) in P002 e P003.\nprogetti_di è già pronta. L'ultima riga delle verifiche rimette Bruni nel suo progetto.\nSe un'esecuzione si ferma a metà, «Ripristina database» riporta azienda.db com'era all'inizio; Verifica parte ogni volta dal file iniziale.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\n# Già pronta: i codici dei progetti di un impiegato.\ndef progetti_di(conn, matricola):\n    cur = conn.cursor()\n    cur.execute(\"\"\"SELECT Progetto FROM PP WHERE Impiegato = ?\n                   ORDER BY Progetto\"\"\", (matricola,))\n    return [riga[0] for riga in cur.fetchall()]\n\ndef sposta_db(conn, matricola, da, a):\n    \"\"\"Toglie l'impiegato dal progetto da e lo mette nel\n    progetto a. Ritorna True se riesce; se un vincolo lo\n    impedisce, annulla tutto e ritorna False.\"\"\"\n    pass\n\nconn = sqlite3.connect(\"azienda.db\")\ncur = conn.cursor()\ncur.execute(\"PRAGMA foreign_keys = ON\")\nassert sposta_db(conn, \"AH756RF\", \"P004\", \"P001\") == True\nassert progetti_di(conn, \"AH756RF\") == [\"P001\"]\nassert sposta_db(conn, \"RF133FR\", \"P002\", \"P003\") == False\nassert progetti_di(conn, \"RF133FR\") == [\"P002\", \"P003\"]\nprint(\"Tutto giusto!\")\nsposta_db(conn, \"AH756RF\", \"P001\", \"P004\")    # Bruni torna in P004\n",
+      "database": {
+        "url": "db/azienda.db",
+        "filename": "azienda.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.sposta_db(student.conn, \"AH756RF\", \"P004\", \"P001\") == True\nassert student.progetti_di(student.conn, \"AH756RF\") == [\"P001\"]",
+                "failureMessage": "Bruni (AH756RF) passa da P004 a P001: sposta_db ritorna True e progetti_di dà ['P001'].",
+                "label": "Bruni (AH756RF) passa da P004 a P001: sposta_db ritorna True e progetti_di dà ['P001']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.sposta_db(student.conn, \"RF133FR\", \"P002\", \"P003\") == False\nassert student.progetti_di(student.conn, \"RF133FR\") == [\"P002\", \"P003\"]",
+                "failureMessage": "Casini (RF133FR) è già in P003: sposta_db ritorna False e annulla anche la DELETE (rollback), progetti_di dà ['P002', 'P003'].",
+                "label": "Casini (RF133FR) è già in P003: sposta_db ritorna False e annulla anche la DELETE (rollback), progetti_di dà ['P002', 'P003']."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l21-es4",
+      "title": "Esercizio 4: la biblioteca",
+      "instructions": "Nel codice iniziale c'è la lista libri: un dizionario per libro, con le chiavi titolo, autore, anno, genere.\nObiettivo: dalla lista di dizionari a una tabella di biblioteca.db, e ritorno.\nEseguite gli assert su un file nuovo: biblioteca.db parte vuoto.\n\nEsegui lavora sempre sullo stesso file: se rieseguite il programma dopo il CREATE TABLE trovate «table … already exists», come nella lezione. «Ripristina database» vi ridà un file nuovo; Verifica parte ogni volta dal file iniziale.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\n# libri: un dizionario per libro (titolo, autore, anno, genere). È già pronta: non riscrivetela.\nlibri = [\n    {\"titolo\": \"Il nome della rosa\", \"autore\": \"Eco\", \"anno\": 1980, \"genere\": \"Romanzo\"},\n    {\"titolo\": \"1984\", \"autore\": \"Orwell\", \"anno\": 1949, \"genere\": \"Fantascienza\"},\n    {\"titolo\": \"Fondazione\", \"autore\": \"Asimov\", \"anno\": 1951, \"genere\": \"Fantascienza\"},\n    {\"titolo\": \"Il pendolo di Foucault\", \"autore\": \"Eco\", \"anno\": 1988, \"genere\": \"Romanzo\"},\n    {\"titolo\": \"Cronache marziane\", \"autore\": \"Bradbury\", \"anno\": 1950, \"genere\": \"Fantascienza\"},\n]\n\ndef crea_biblioteca(conn, libri):\n    \"\"\"Crea la tabella Libro(Titolo, Autore, Anno, Genere),\n    chiave Titolo, e ci inserisce i libri della lista.\"\"\"\n    pass\n\ndef libri_per_genere(conn):\n    \"\"\"Ritorna un DIZIONARIO {genere: numero di libri}.\"\"\"\n    pass\n\ndef titoli_di(conn, autore):\n    \"\"\"Ritorna la LISTA dei titoli dell'autore, dal più vecchio.\"\"\"\n    pass\n\nconn = sqlite3.connect(\"biblioteca.db\")\ncrea_biblioteca(conn, libri)\nassert libri_per_genere(conn) == {\"Romanzo\": 2, \"Fantascienza\": 3}\nassert titoli_di(conn, \"Eco\") == [\"Il nome della rosa\",\n                                  \"Il pendolo di Foucault\"]\nassert titoli_di(conn, \"Calvino\") == []\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/L21_biblioteca_vuota.db",
+        "filename": "biblioteca.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "assert student.libri_per_genere(student.conn) == {'Romanzo': 2, 'Fantascienza': 3}",
+                "failureMessage": "libri_per_genere(conn) deve valere {'Romanzo': 2, 'Fantascienza': 3}.",
+                "label": "libri_per_genere(conn) deve valere {'Romanzo': 2, 'Fantascienza': 3}."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "assert student.titoli_di(student.conn, 'Eco') == ['Il nome della rosa', 'Il pendolo di Foucault']",
+                "failureMessage": "titoli_di(conn, 'Eco') deve valere ['Il nome della rosa', 'Il pendolo di Foucault'].",
+                "label": "titoli_di(conn, 'Eco') deve valere ['Il nome della rosa', 'Il pendolo di Foucault']."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "assert student.titoli_di(student.conn, 'Calvino') == []",
+                "failureMessage": "titoli_di(conn, 'Calvino') deve valere [].",
+                "label": "titoli_di(conn, 'Calvino') deve valere []."
+              }
+            ]
+          },
+          {
+            "id": "output",
+            "label": "Output del programma",
+            "cases": [
+              {
+                "id": "output-1",
+                "kind": "assert",
+                "code": "righe = [r.rstrip() for r in student_stdout.strip().splitlines()]\nassert 'Tutto giusto!' in righe",
+                "failureMessage": "Lasciate in fondo gli assert e la print «Tutto giusto!».",
+                "label": "Nell'output c'è la riga: Tutto giusto!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l21-es5",
+      "title": "Esercizio (Es.6.4): i progetti",
+      "instructions": "Database Azienda (azienda.db, già caricato): Dipartimento(Codice, Nome, …), Impiegato(Matricola, …, Dipartimento, …), Progetto(Codice, Nome, …), PP(Impiegato, Progetto).\nPrima le quattro domande, poi la SELECT a mano, poi la funzione.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\ndef progetti_del_dipartimento_db(conn, nome_dip):\n    \"\"\"Ritorna la LISTA dei nomi dei progetti a cui partecipa\n    almeno un impiegato del dipartimento con quel nome,\n    senza ripetizioni, in ordine alfabetico.\n\n    Esempio: progetti_del_dipartimento_db(conn, 'Sviluppo')\n             -> ['Reti wireless', 'Ultimo miglio']\n    \"\"\"\n    pass\n\nconn = sqlite3.connect(\"azienda.db\")\nassert progetti_del_dipartimento_db(conn, \"Sviluppo\") == [\n    \"Reti wireless\", \"Ultimo miglio\"]\nassert progetti_del_dipartimento_db(conn, \"Ricerca\") == [\n    \"Reti satellitari\"]\nassert progetti_del_dipartimento_db(conn, \"Marketing\") == []\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/azienda.db",
+        "filename": "azienda.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.progetti_del_dipartimento_db(conn, 'Sviluppo') == ['Reti wireless', 'Ultimo miglio']",
+                "failureMessage": "progetti_del_dipartimento_db(conn, 'Sviluppo') deve valere ['Reti wireless', 'Ultimo miglio'].",
+                "label": "progetti_del_dipartimento_db(conn, 'Sviluppo') deve valere ['Reti wireless', 'Ultimo miglio']."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.progetti_del_dipartimento_db(conn, 'Ricerca') == ['Reti satellitari']",
+                "failureMessage": "progetti_del_dipartimento_db(conn, 'Ricerca') deve valere ['Reti satellitari'].",
+                "label": "progetti_del_dipartimento_db(conn, 'Ricerca') deve valere ['Reti satellitari']."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.progetti_del_dipartimento_db(conn, 'Marketing') == []",
+                "failureMessage": "progetti_del_dipartimento_db(conn, 'Marketing') deve valere [].",
+                "label": "progetti_del_dipartimento_db(conn, 'Marketing') deve valere []."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l21-es6",
+      "title": "Esercizio (Es.6.4): per casa",
+      "instructions": "Database Azienda (azienda.db, già caricato).\nStavolta il parametro entra nell'HAVING e il risultato è una lista di tuple.",
+      "revision": "1",
+      "starterCode": "import sqlite3\n\ndef dipartimenti_numerosi_db(conn, minimo):\n    \"\"\"Ritorna la LISTA di tuple (nome del dipartimento,\n    numero di impiegati) dei dipartimenti con almeno\n    minimo impiegati, dal più numeroso; a parità, per nome.\n\n    Esempio: dipartimenti_numerosi_db(conn, 3)\n             -> [('Amministrazione', 7), ('Commerciale', 5)]\n    \"\"\"\n    pass\n\nconn = sqlite3.connect(\"azienda.db\")\nassert dipartimenti_numerosi_db(conn, 3) == [\n    (\"Amministrazione\", 7), (\"Commerciale\", 5)]\nassert dipartimenti_numerosi_db(conn, 8) == []\nprint(\"Tutto giusto!\")\n",
+      "database": {
+        "url": "db/azienda.db",
+        "filename": "azienda.db"
+      },
+      "publicTests": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "valori",
+            "label": "Valori e variabili",
+            "cases": [
+              {
+                "id": "valori-1",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.dipartimenti_numerosi_db(conn, 3) == [('Amministrazione', 7), ('Commerciale', 5)]",
+                "failureMessage": "dipartimenti_numerosi_db(conn, 3) deve valere [('Amministrazione', 7), ('Commerciale', 5)].",
+                "label": "dipartimenti_numerosi_db(conn, 3) deve valere [('Amministrazione', 7), ('Commerciale', 5)]."
+              },
+              {
+                "id": "valori-2",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.dipartimenti_numerosi_db(conn, 8) == []",
+                "failureMessage": "dipartimenti_numerosi_db(conn, 8) deve valere [].",
+                "label": "dipartimenti_numerosi_db(conn, 8) deve valere []."
+              },
+              {
+                "id": "valori-3",
+                "kind": "assert",
+                "code": "import sqlite3\nconn = sqlite3.connect(\"azienda.db\")\nassert student.dipartimenti_numerosi_db(conn, 5) == [('Amministrazione', 7), ('Commerciale', 5)]",
+                "failureMessage": "dipartimenti_numerosi_db(conn, 5) deve valere [('Amministrazione', 7), ('Commerciale', 5)].",
+                "label": "dipartimenti_numerosi_db(conn, 5) deve valere [('Amministrazione', 7), ('Commerciale', 5)]."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

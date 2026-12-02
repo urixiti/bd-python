@@ -1,4 +1,4 @@
-(function(){"use strict";var l=`"""Runner condiviso: sorgente e test compilati separatamente, output limitato."""
+(function(){"use strict";var d=`"""Runner condiviso: sorgente e test compilati separatamente, output limitato."""
 import base64
 import builtins
 import contextlib
@@ -109,13 +109,20 @@ def _traceback(exc):
     return ''.join(formatted.format())
 
 
-def _write_db(encoded):
+def _db_filename(request):
+    # Il nome con cui il programma apre il database (es. "universita.db"): solo un nome di file
+    # nella cartella di lavoro, mai un percorso; se manca o non è valido resta "database.db".
+    name = os.path.basename(str(request.get('databaseFilename') or ''))
+    return name if name and not name.startswith('.') else 'database.db'
+
+
+def _write_db(encoded, filename='database.db'):
     # Rimuovere anche i sidecar evita residui di un'esecuzione SQLite precedente.
-    for name in ('database.db', 'database.db-wal', 'database.db-shm', 'database.db-journal'):
+    for name in (filename, filename + '-wal', filename + '-shm', filename + '-journal'):
         if os.path.exists(name):
             os.remove(name)
     if encoded:
-        with open('database.db', 'wb') as handle:
+        with open(filename, 'wb') as handle:
             handle.write(base64.b64decode(encoded))
 
 
@@ -182,9 +189,9 @@ def _execute(source, stdin, output, errors, main=True, waiting=None, exhausted=_
         builtins.input = old_input
 
 
-def _run_case(source, case, database, out, err, default_input):
+def _run_case(source, case, database, out, err, default_input, filename='database.db'):
     os.chdir('/workspace')
-    _write_db(database)
+    _write_db(database, filename)
     exhausted = _NO_INPUT_FOR_CASE if 'stdin' in case else _NO_INPUT_FOR_CHECK
     with _connections():
         student, problem = _execute(source, case.get('stdin', default_input), out, err, main=False,
@@ -230,13 +237,14 @@ def run_playground(request, emit=None):
     global _database_loaded, _workspace_snapshot
     source = request.get('code', '')
     database = request.get('databaseBase64', '')
+    filename = _db_filename(request)
     budget = OutputBudget(request.get('outputBytes', 65536), request.get('outputLines', 1000), emit)
     out = LimitedText(budget, 'stdout')
     err = LimitedText(budget, 'stderr')
     os.chdir('/workspace')
     checking = request.get('tests') is not None
     if checking or not _database_loaded or request.get('resetDatabase'):
-        _write_db(database)
+        _write_db(database, filename)
         _database_loaded = True
     answer = {}
     if checking:
@@ -253,7 +261,7 @@ def run_playground(request, emit=None):
                     case_budget = OutputBudget(request.get('outputBytes', 65536), request.get('outputLines', 1000)) if repeated else budget
                     case_out = LimitedText(case_budget, 'stdout')
                     case_err = LimitedText(case_budget, 'stderr')
-                    status, message, detail = _run_case(source, case, database, case_out, case_err, request.get('input', ''))
+                    status, message, detail = _run_case(source, case, database, case_out, case_err, request.get('input', ''), filename)
                     if not repeated:
                         out.parts.extend(case_out.parts)
                         err.parts.extend(case_err.parts)
@@ -263,7 +271,7 @@ def run_playground(request, emit=None):
                         answer['error'] = detail
         finally:
             os.chdir('/workspace')
-            _write_db(database)
+            _write_db(database, filename)
         answer['cases'] = cases
     else:
         # Esecuzione interattiva: quando input() non ha risposta il programma si ferma e la pagina la chiede;
@@ -289,5 +297,5 @@ def run_playground(request, emit=None):
 
 def run_playground_json(request_json, emit=None):
     return run_playground(json.loads(request_json), emit)
-`;let e;self.onmessage=async t=>{var o;try{let s=function(){for(const n of["stdout","stderr"])for(;i[n];){const r=i[n].slice(0,1e3);i[n]=i[n].slice(1e3),self.postMessage({type:"output",id:u,stream:n,text:r})}d=Date.now()},c=function(n,r){i[n]+=r,(i[n].length>=1e3||r.includes(`
-`)||Date.now()-d>=50)&&s()};if(t.data.type==="init"){importScripts(t.data.assets.pyodideJs),e=await loadPyodide({indexURL:t.data.assets.indexURL}),await e.loadPackage(t.data.assets.sqliteWheel),e.FS.mkdirTree("/workspace"),await e.runPythonAsync(l),self.postMessage({type:"ready"});return}if(!e)throw new Error("Python non è ancora pronto.");const{id:u,request:p}=t.data;e.globals.set("playground_request_json",JSON.stringify(p));let i={stdout:"",stderr:""},d=0;e.globals.set("playground_emit",c);const a=await e.runPythonAsync("run_playground_json(playground_request_json, playground_emit)");s(),e.globals.delete("playground_emit");const _=a.toJs({dict_converter:Object.fromEntries});(o=a.destroy)==null||o.call(a),self.postMessage({type:"result",id:u,result:_})}catch(s){self.postMessage({type:"error",id:t.data.type==="execute"?t.data.id:void 0,message:s instanceof Error?s.message:String(s)})}}})();
+`;let e;self.onmessage=async t=>{var o;try{let s=function(){for(const n of["stdout","stderr"])for(;i[n];){const r=i[n].slice(0,1e3);i[n]=i[n].slice(1e3),self.postMessage({type:"output",id:u,stream:n,text:r})}l=Date.now()},c=function(n,r){i[n]+=r,(i[n].length>=1e3||r.includes(`
+`)||Date.now()-l>=50)&&s()};if(t.data.type==="init"){importScripts(t.data.assets.pyodideJs),e=await loadPyodide({indexURL:t.data.assets.indexURL}),await e.loadPackage(t.data.assets.sqliteWheel),e.FS.mkdirTree("/workspace"),await e.runPythonAsync(d),self.postMessage({type:"ready"});return}if(!e)throw new Error("Python non è ancora pronto.");const{id:u,request:p}=t.data;e.globals.set("playground_request_json",JSON.stringify(p));let i={stdout:"",stderr:""},l=0;e.globals.set("playground_emit",c);const a=await e.runPythonAsync("run_playground_json(playground_request_json, playground_emit)");s(),e.globals.delete("playground_emit");const _=a.toJs({dict_converter:Object.fromEntries});(o=a.destroy)==null||o.call(a),self.postMessage({type:"result",id:u,result:_})}catch(s){self.postMessage({type:"error",id:t.data.type==="execute"?t.data.id:void 0,message:s instanceof Error?s.message:String(s)})}}})();

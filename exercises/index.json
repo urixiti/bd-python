@@ -35,6 +35,21 @@
       "id": "lezione-18",
       "title": "Lezione 18 — Python 6: elaborare dati, esercizi in aula",
       "file": "lezione-18.json"
+    },
+    {
+      "id": "lezione-19",
+      "title": "Lezione 19 — Python 7: moduli ed eccezioni, esercizi in aula",
+      "file": "lezione-19.json"
+    },
+    {
+      "id": "lezione-20",
+      "title": "Lezione 20 — Python 8: Python e SQLite 1, esercizi in aula",
+      "file": "lezione-20.json"
+    },
+    {
+      "id": "lezione-21",
+      "title": "Lezione 21 — Python 9: Python e SQLite 2, esercizi in aula",
+      "file": "lezione-21.json"
     }
   ],
   "version": 1
